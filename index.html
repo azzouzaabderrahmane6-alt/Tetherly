@@ -356,63 +356,6 @@
       background: var(--accent-soft);
     }
 
-    .ticker-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .live-dot {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .live-dot::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: pulse 1.4s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-
-    .ticker-viewport {
-      overflow: hidden;
-      flex: 1;
-      white-space: nowrap;
-      font-size: 12px;
-      font-weight: 700;
-      direction: ltr;
-    }
-
-    .ticker-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marqueeLtr 22s linear infinite;
-    }
-
-    @keyframes marqueeLtr {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
     .btn {
       width: 100%;
       border: none;
@@ -1022,13 +965,6 @@
         <button class="btn btn-dark" id="claimDailyBtn">🎁 استلام مكافأة اليوم</button>
       </div>
 
-      <div class="ticker-card">
-        <span class="live-dot" data-i18n="live">مباشر</span>
-        <div class="ticker-viewport">
-          <div class="ticker-track" id="liveTicker"></div>
-        </div>
-      </div>
-
       <div class="card">
         <div class="card-head" style="margin-bottom:6px;">
           <h3 data-i18n="watchAdTitle">شاهد إعلان</h3>
@@ -1417,8 +1353,6 @@
         dayN: (n) => `اليوم ${n}`,
         dailyClaimed: "✅ تم استلام مكافأة اليوم",
         claimDaily: (a) => `🎁 استلام مكافأة اليوم (+$${a})`,
-        live: "مباشر",
-        withdrewVerb: "سحب",
         watchAdTitle: "شاهد إعلان",
         dailyCapBadge: "+$2.00 يومياً",
         watchAdDesc: "شاهد إعلاناً قصيراً واحصل على $0.20 لكل إعلان.",
@@ -1526,6 +1460,7 @@
         tPasteManual: "الصق العنوان يدوياً داخل الخانة",
         tReqsFail: "أكمل جميع متطلبات السحب أدناه أولاً!",
         tMinWd: (m) => `الحد الأدنى للسحب هو $${m}`,
+        tBadAmt: "أدخل مبلغاً صحيحاً",
         tNoBal: "المبلغ أكبر من رصيدك المتاح",
         tBadAddr: "أدخل بيانات السحب بشكل صحيح",
         tBadTrc: "يرجى إدخال عنوان TRC20 صحيح يبدأ بحرف T",
@@ -1551,8 +1486,6 @@
         dayN: (n) => `Day ${n}`,
         dailyClaimed: "✅ Today's reward claimed",
         claimDaily: (a) => `🎁 Claim Today (+$${a})`,
-        live: "Live",
-        withdrewVerb: "withdrew",
         watchAdTitle: "Watch Ad",
         dailyCapBadge: "+$2.00 daily",
         watchAdDesc: "Watch a short ad and earn $0.20 per ad.",
@@ -1660,6 +1593,7 @@
         tPasteManual: "Paste the address manually",
         tReqsFail: "Complete all withdrawal requirements below first!",
         tMinWd: (m) => `Minimum withdrawal is $${m}`,
+        tBadAmt: "Please enter a valid amount",
         tNoBal: "Amount exceeds your available balance",
         tBadAddr: "Please enter valid payout details",
         tBadTrc: "Enter a valid TRC20 address starting with T",
@@ -1685,8 +1619,6 @@
         dayN: (n) => `Jour ${n}`,
         dailyClaimed: "✅ Bonus du jour reçu",
         claimDaily: (a) => `🎁 Réclamer (+$${a})`,
-        live: "Direct",
-        withdrewVerb: "a retiré",
         watchAdTitle: "Regarder une pub",
         dailyCapBadge: "+$2.00 / jour",
         watchAdDesc: "Regardez une courte pub et gagnez $0.20 par pub.",
@@ -1794,6 +1726,7 @@
         tPasteManual: "Collez l'adresse manuellement",
         tReqsFail: "Complétez d'abord les conditions de retrait ci-dessous !",
         tMinWd: (m) => `Le retrait minimum est de $${m}`,
+        tBadAmt: "Entrez un montant valide",
         tNoBal: "Montant supérieur à votre solde",
         tBadAddr: "Entrez des informations valides",
         tBadTrc: "Entrez une adresse TRC20 valide commençant par T",
@@ -1895,6 +1828,7 @@
     }
 
     const currentUser = getTelegramUser();
+    const isAdmin = currentUser.id === CONFIG.ADMIN_ID;
     let userData = null;
     let selectedMethod = "USDT TRC20";
     let isSpinning = false;
@@ -1917,10 +1851,6 @@
       document.getElementById("refsDescText").innerHTML = t("refsDesc");
       document.getElementById("withdrawAmount").placeholder = t("amountPh");
       document.getElementById("wheelHint").textContent = isSpinning ? t("wheelSpinning") : t("wheelReady");
-
-      const verb = t("withdrewVerb");
-      document.getElementById("liveTicker").textContent =
-        `↓ Amine DZ ${verb} $10.00   •   ↓ Youssef K ${verb} $14.85   •   ↓ Karim B ${verb} $12.50   •   ↓ Sara M ${verb} $20.15   •   ↓ Mehdi T ${verb} $10.00`;
 
       updateMethodFields();
 
@@ -2086,7 +2016,7 @@
       if (currentUser.photoUrl) av.innerHTML = `<img src="${esc(currentUser.photoUrl)}" />`;
       else av.textContent = (currentUser.firstName[0] || "T").toUpperCase();
 
-      if (currentUser.id === CONFIG.ADMIN_ID) {
+      if (isAdmin) {
         document.getElementById("openAdminBtn").style.display = "inline-block";
       }
 
@@ -2226,7 +2156,7 @@
       const reqsCard = document.getElementById("withdrawReqsCard");
       const lockedMsg = document.getElementById("withdrawLockedMsg");
 
-      if (!r.balOk) {
+      if (isAdmin || !r.balOk) {
         reqsCard.style.display = "none";
         lockedMsg.style.display = "none";
         return;
@@ -2533,32 +2463,42 @@
 
     document.getElementById("submitWithdrawBtn").addEventListener("click", async () => {
       const r = checkRequirements();
-      if (!r.balOk) {
-        haptic("error");
-        return showToast(t("tMinWd", CONFIG.MIN_WITHDRAW.toFixed(2)));
-      }
-      if (!r.refsOk || !r.tasksOk || !r.adsOk) {
-        haptic("error");
-        return showToast(t("tReqsFail"));
+      if (!isAdmin) {
+        if (!r.balOk) {
+          haptic("error");
+          return showToast(t("tMinWd", CONFIG.MIN_WITHDRAW.toFixed(2)));
+        }
+        if (!r.refsOk || !r.tasksOk || !r.adsOk) {
+          haptic("error");
+          return showToast(t("tReqsFail"));
+        }
       }
 
       const amount = parseFloat(document.getElementById("withdrawAmount").value);
       const address = document.getElementById("walletAddress").value.trim();
 
-      if (isNaN(amount) || amount < CONFIG.MIN_WITHDRAW) {
-        return showToast(t("tMinWd", CONFIG.MIN_WITHDRAW.toFixed(2)));
+      if (isNaN(amount) || amount <= 0) {
+        return showToast(t("tBadAmt"));
       }
-      if (amount > r.bal) return showToast(t("tNoBal"));
-      if (!address || address.length < 5) return showToast(t("tBadAddr"));
-      if (selectedMethod === "USDT TRC20" && (!address.startsWith("T") || address.length < 30)) {
-        return showToast(t("tBadTrc"));
+      if (!isAdmin) {
+        if (amount < CONFIG.MIN_WITHDRAW) {
+          return showToast(t("tMinWd", CONFIG.MIN_WITHDRAW.toFixed(2)));
+        }
+        if (amount > r.bal) return showToast(t("tNoBal"));
+        if (!address || address.length < 5) return showToast(t("tBadAddr"));
+        if (selectedMethod === "USDT TRC20" && (!address.startsWith("T") || address.length < 30)) {
+          return showToast(t("tBadTrc"));
+        }
+      } else if (!address) {
+        return showToast(t("tBadAddr"));
       }
 
       const btn = document.getElementById("submitWithdrawBtn");
       btn.disabled = true;
       try {
+        const deduct = isAdmin ? Math.min(amount, r.bal) : amount;
         await updateDoc(doc(db, "users", currentUser.id), {
-          balance: increment(-amount),
+          balance: increment(-deduct),
           pendingWithdraw: increment(amount)
         });
         await addDoc(collection(db, "withdrawals"), {
@@ -2571,7 +2511,7 @@
           status: "pending",
           createdAt: Date.now()
         });
-        userData.balance = r.bal - amount;
+        userData.balance = Math.max(0, r.bal - deduct);
         userData.pendingWithdraw = Number(userData.pendingWithdraw || 0) + amount;
         document.getElementById("withdrawAmount").value = "";
         document.getElementById("walletAddress").value = "";
@@ -2609,7 +2549,7 @@
     }
 
     async function loadAdmin() {
-      if (currentUser.id !== CONFIG.ADMIN_ID) return;
+      if (!isAdmin) return;
       const list = document.getElementById("adminList");
       list.innerHTML = `<div class="empty-msg">...</div>`;
       try {
