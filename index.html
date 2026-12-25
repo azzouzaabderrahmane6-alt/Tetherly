@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Tetherly - Earn USDT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <script src="https://libtl.com/sdk.js" data-zone="12569544" data-sdk="show_12569544"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -488,7 +488,7 @@
       color: var(--accent);
     }
 
-    .adsgram-inner {
+    .ad-box-inner {
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -500,17 +500,17 @@
       margin-top: 10px;
     }
 
-    .adsgram-brand {
+    .ad-brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .adsgram-logo {
+    .ad-logo {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      background: linear-gradient(135deg, #22c55e, #4f46e5);
       color: #fff;
       font-weight: 900;
       font-size: 20px;
@@ -1037,11 +1037,11 @@
         <p style="font-size:12px;color:var(--muted);font-weight:600;" data-i18n="watchAdDesc">
           شاهد إعلاناً قصيراً واحصل على 0.20$ لكل إعلان.
         </p>
-        <div class="adsgram-inner">
-          <div class="adsgram-brand">
-            <div class="adsgram-logo">A</div>
+        <div class="ad-box-inner">
+          <div class="ad-brand">
+            <div class="ad-logo">M</div>
             <div>
-              <div style="font-size:15px;font-weight:800;">Adsgram</div>
+              <div style="font-size:15px;font-weight:800;">Monetag</div>
               <span style="font-size:12px;font-weight:800;color:#b45309;background:rgba(245,158,11,0.14);padding:2px 8px;border-radius:8px;direction:ltr;display:inline-block;" data-i18n="perAdBadge">+$0.2/إعلان</span>
             </div>
           </div>
@@ -1094,11 +1094,11 @@
         <p style="font-size:12px;color:var(--muted);font-weight:600;" data-i18n="watchAdDescTasks">
           شاهد إعلاناً قصيراً واحصل على 0.20$ لكل إعلان (10 إعلانات يومياً).
         </p>
-        <div class="adsgram-inner">
-          <div class="adsgram-brand">
-            <div class="adsgram-logo">A</div>
+        <div class="ad-box-inner">
+          <div class="ad-brand">
+            <div class="ad-logo">M</div>
             <div>
-              <div style="font-size:15px;font-weight:800;">Adsgram</div>
+              <div style="font-size:15px;font-weight:800;">Monetag</div>
               <span style="font-size:12px;font-weight:800;color:#b45309;background:rgba(245,158,11,0.14);padding:2px 8px;border-radius:8px;direction:ltr;display:inline-block;" data-i18n="perAdBadge">+$0.2/إعلان</span>
             </div>
           </div>
@@ -1349,18 +1349,6 @@
     </div>
   </div>
 
-  <div class="modal-bg" id="demoAdModal">
-    <div class="modal-card" style="text-align:center;">
-      <div style="font-size:38px;margin-bottom:6px;">📺</div>
-      <h3 style="margin-bottom:6px;" data-i18n="demoAdTitle">إعلان تجريبي (AdsGram)</h3>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" data-i18n="demoAdDesc">
-        وضع معاينة مؤقت حتى تضع رقم Block ID الخاص بك في AdsGram.
-      </p>
-      <div id="demoAdTimer" style="font-size:32px;font-weight:900;color:var(--accent);margin-bottom:14px;">5</div>
-      <button class="btn btn-dark" id="demoAdCloseBtn" disabled></button>
-    </div>
-  </div>
-
   <div class="modal-bg" id="adminModal">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -1398,7 +1386,7 @@
       ADMIN_ID: "5864549094",
       CHANNEL_URL: "https://t.me/Tetherlyusdt",
       CHANNEL_REWARD: 2.00,
-      ADSGRAM_BLOCK_ID: "67996",
+      MONETAG_ZONE_ID: "12569544",
       AD_REWARD: 0.20,
       MAX_DAILY_ADS: 10,
       DAILY_REWARDS: [0.3, 0.4, 0.5, 0.8, 1.0, 2.0, 3.0],
@@ -1506,10 +1494,6 @@
         navSpin: "العجلة",
         navRefs: "الأصدقاء",
         navWallet: "المحفظة",
-        demoAdTitle: "إعلان تجريبي (AdsGram)",
-        demoAdDesc: "وضع معاينة مؤقت حتى تضع رقم Block ID الخاص بك في AdsGram.",
-        demoWait: "انتظر انتهاء الإعلان...",
-        demoClaim: "استلام المكافأة ✓",
         adminUsersLbl: "المستخدمون",
         adminPendingLbl: "معلق",
         adminPaidLbl: "مدفوع",
@@ -1529,6 +1513,7 @@
         tAdsMax: "أكملت 10/10 إعلانات اليوم، عد غداً!",
         tAdCredited: (a) => `+$${a} أُضيفت لرصيدك!`,
         tAdFail: "لم يكتمل الإعلان",
+        tAdNotReady: "جاري تحميل الإعلانات، أعد المحاولة بعد ثوانٍ",
         tDailyOk: (a) => `تم استلام مكافأة اليوم +$${a}!`,
         tChJoinHint: "اشترك في القناة ثم ارجع واضغط «تحقق واستلم»",
         tChWait: "يرجى الانضمام للقناة أولاً ثم المحاولة بعد ثوانٍ",
@@ -1643,10 +1628,6 @@
         navSpin: "Wheel",
         navRefs: "Friends",
         navWallet: "Wallet",
-        demoAdTitle: "Preview Ad (AdsGram)",
-        demoAdDesc: "Temporary preview until you add your AdsGram Block ID.",
-        demoWait: "Please wait...",
-        demoClaim: "Claim Reward ✓",
         adminUsersLbl: "Users",
         adminPendingLbl: "Pending",
         adminPaidLbl: "Paid",
@@ -1666,6 +1647,7 @@
         tAdsMax: "You completed 10/10 ads today. Come back tomorrow!",
         tAdCredited: (a) => `+$${a} added to your balance!`,
         tAdFail: "Ad was not completed",
+        tAdNotReady: "Loading ads, please try again in a few seconds",
         tDailyOk: (a) => `Daily bonus +$${a} claimed!`,
         tChJoinHint: "Join the channel, then come back and tap 'Verify & Claim'",
         tChWait: "Please join the channel first and try again in a few seconds",
@@ -1780,10 +1762,6 @@
         navSpin: "Roue",
         navRefs: "Amis",
         navWallet: "Portefeuille",
-        demoAdTitle: "Pub d'aperçu (AdsGram)",
-        demoAdDesc: "Aperçu temporaire jusqu'à l'ajout de votre Block ID AdsGram.",
-        demoWait: "Veuillez patienter...",
-        demoClaim: "Réclamer ✓",
         adminUsersLbl: "Utilisateurs",
         adminPendingLbl: "En attente",
         adminPaidLbl: "Payé",
@@ -1803,6 +1781,7 @@
         tAdsMax: "Vous avez fini les 10/10 pubs du jour. Revenez demain !",
         tAdCredited: (a) => `+$${a} ajoutés à votre solde !`,
         tAdFail: "Publicité non terminée",
+        tAdNotReady: "Chargement de la pub, réessayez dans quelques secondes",
         tDailyOk: (a) => `Bonus quotidien +$${a} reçu !`,
         tChJoinHint: "Rejoignez le canal puis revenez cliquer sur « Vérifier »",
         tChWait: "Rejoignez d'abord le canal et réessayez dans quelques secondes",
@@ -2069,32 +2048,14 @@
 
     function showRewardedAd() {
       return new Promise((resolve, reject) => {
-        if (CONFIG.ADSGRAM_BLOCK_ID && window.Adsgram) {
-          try {
-            const ctrl = window.Adsgram.init({ blockId: String(CONFIG.ADSGRAM_BLOCK_ID) });
-            ctrl.show().then(() => resolve(true)).catch(() => reject(new Error(t("tAdFail"))));
-          } catch (e) { reject(e); }
-          return;
+        const sdkFn = window[`show_${CONFIG.MONETAG_ZONE_ID}`];
+        if (typeof sdkFn === "function") {
+          sdkFn()
+            .then(() => resolve(true))
+            .catch(() => reject(new Error(t("tAdFail"))));
+        } else {
+          reject(new Error(t("tAdNotReady")));
         }
-        const modal = document.getElementById("demoAdModal");
-        const timerEl = document.getElementById("demoAdTimer");
-        const closeBtn = document.getElementById("demoAdCloseBtn");
-        let sec = 5;
-        timerEl.textContent = sec;
-        closeBtn.disabled = true;
-        closeBtn.textContent = t("demoWait");
-        modal.classList.add("open");
-
-        const iv = setInterval(() => {
-          sec--;
-          timerEl.textContent = sec;
-          if (sec <= 0) {
-            clearInterval(iv);
-            closeBtn.disabled = false;
-            closeBtn.textContent = t("demoClaim");
-            closeBtn.onclick = () => { modal.classList.remove("open"); resolve(true); };
-          }
-        }, 1000);
       });
     }
 
@@ -2504,8 +2465,8 @@
         haptic("success");
         showToast(t("tSpinWon", won));
         renderAll();
-      } catch {
-        showToast(t("tSpinNeedAd"));
+      } catch (e) {
+        showToast(e.message || t("tSpinNeedAd"));
       } finally {
         btn.disabled = false;
       }
