@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Tetherly - اربح USDT</title>
+  <title>Tetherly - Earn USDT</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,20 +66,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
     .user-info {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .avatar {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #1c2026;
       color: #fff;
@@ -88,7 +88,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
       overflow: hidden;
       flex-shrink: 0;
       border: 2px solid var(--card);
@@ -114,34 +113,36 @@
 
     .user-text strong {
       display: block;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 170px;
+      max-width: 145px;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .icon-pill {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 16px;
+      font-size: 14px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       box-shadow: var(--shadow);
+      font-family: inherit;
     }
 
     .admin-pill {
@@ -149,10 +150,10 @@
       background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #111;
       border: none;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -403,16 +404,18 @@
       white-space: nowrap;
       font-size: 12px;
       font-weight: 700;
+      direction: ltr;
     }
 
     .ticker-track {
       display: inline-block;
-      animation: marquee 18s linear infinite;
+      padding-left: 100%;
+      animation: marqueeLtr 22s linear infinite;
     }
 
-    @keyframes marquee {
-      0% { transform: translateX(-10%); }
-      100% { transform: translateX(100%); }
+    @keyframes marqueeLtr {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
 
     /* Buttons */
@@ -466,6 +469,30 @@
       padding: 8px 14px;
       font-size: 12px;
       border-radius: 11px;
+    }
+
+    /* Language Selector Options */
+    .lang-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 14px;
+      margin-bottom: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-opt.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     /* Ads Box */
@@ -614,7 +641,7 @@
       color: #ffffff;
       border: 4px solid #ffffff;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 13px;
       font-weight: 900;
       cursor: pointer;
       z-index: 5;
@@ -815,7 +842,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Floating Bottom Nav (Earnify Style) */
+    /* Floating Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 12px;
@@ -962,7 +989,7 @@
 <body>
   <div class="loader" id="loader">
     <div class="spinner"></div>
-    <div style="font-weight:800;">جاري تحميل Tetherly...</div>
+    <div style="font-weight:800;" data-i18n="loading">جاري تحميل Tetherly...</div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -973,13 +1000,14 @@
       <div class="user-info">
         <div class="avatar" id="userAvatar">T</div>
         <div class="user-text">
-          <small>مرحباً بك</small>
+          <small data-i18n="welcome">مرحباً بك</small>
           <strong id="userName">مستخدم</strong>
         </div>
       </div>
       <div class="header-actions">
-        <button class="admin-pill" id="openAdminBtn">🛡️ الأدمن</button>
-        <button class="icon-pill" id="themeToggleBtn" title="تبديل المظهر">🌙</button>
+        <button class="admin-pill" id="openAdminBtn" data-i18n="admin">🛡️ الأدمن</button>
+        <button class="icon-pill" id="langOpenBtn" title="Language">文A</button>
+        <button class="icon-pill" id="themeToggleBtn" title="Theme">🌙</button>
       </div>
     </div>
 
@@ -987,16 +1015,16 @@
     <section class="tab-pane active" id="tab-home">
       <div class="hero-card">
         <div class="hero-top">
-          <span style="font-size:13px;color:#9ca3af;font-weight:700;">إجمالي الرصيد</span>
+          <span style="font-size:13px;color:#9ca3af;font-weight:700;" data-i18n="totalBalance">إجمالي الرصيد</span>
           <span class="today-pill" id="earnedTodayPill">+$0.00 اليوم</span>
         </div>
         <div class="hero-balance">
           <span class="num" id="homeBalance">$0.00</span>
-          <span class="cur">دولار أمريكي</span>
+          <span class="cur" data-i18n="currency">دولار أمريكي</span>
         </div>
         <div class="hero-btns">
-          <button class="btn-white" onclick="switchTab('wallet')">↓ سحب</button>
-          <button class="btn-glass" onclick="switchTab('refs')">👥 دعوة أصدقاء</button>
+          <button class="btn-white" onclick="switchTab('wallet')" data-i18n="withdraw">↓ سحب</button>
+          <button class="btn-glass" onclick="switchTab('refs')" data-i18n="inviteFriends">👥 دعوة أصدقاء</button>
         </div>
       </div>
 
@@ -1004,7 +1032,7 @@
       <div class="card">
         <div class="card-head">
           <div>
-            <h3>تسجيل الوصول اليومي</h3>
+            <h3 data-i18n="dailyCheckin">تسجيل الوصول اليومي</h3>
             <small style="color:var(--muted);font-weight:700;" id="streakLabel">🔥 0 يوم متتالي</small>
           </div>
           <div class="timer-pill" id="dailyCountdown">00:00:00</div>
@@ -1015,21 +1043,19 @@
 
       <!-- Live Withdrawals Ticker -->
       <div class="ticker-card">
-        <span class="live-dot">مباشر</span>
+        <span class="live-dot" data-i18n="live">مباشر</span>
         <div class="ticker-viewport">
-          <div class="ticker-track" id="liveTicker">
-            ↓ Amine DZ سحب $10.00 &nbsp;&nbsp;•&nbsp;&nbsp; ↓ Youssef K سحب $14.85 &nbsp;&nbsp;•&nbsp;&nbsp; ↓ Karim B سحب $12.50 &nbsp;&nbsp;•&nbsp;&nbsp; ↓ Sara M سحب $20.15 &nbsp;&nbsp;•&nbsp;&nbsp; ↓ Mehdi T سحب $10.00
-          </div>
+          <div class="ticker-track" id="liveTicker"></div>
         </div>
       </div>
 
       <!-- AdsGram Card on Home -->
       <div class="card">
         <div class="card-head" style="margin-bottom:6px;">
-          <h3>شاهد إعلان</h3>
-          <span class="green-badge">+$2.00 يومياً</span>
+          <h3 data-i18n="watchAdTitle">شاهد إعلان</h3>
+          <span class="green-badge" data-i18n="dailyCapBadge">+$2.00 يومياً</span>
         </div>
-        <p style="font-size:12px;color:var(--muted);font-weight:600;">
+        <p style="font-size:12px;color:var(--muted);font-weight:600;" data-i18n="watchAdDesc">
           شاهد إعلاناً قصيراً واحصل على 0.20$ لكل إعلان.
         </p>
         <div class="adsgram-inner">
@@ -1037,13 +1063,13 @@
             <div class="adsgram-logo">A</div>
             <div>
               <div style="font-size:15px;font-weight:800;">Adsgram</div>
-              <span style="font-size:12px;font-weight:800;color:#b45309;background:rgba(245,158,11,0.14);padding:2px 8px;border-radius:8px;direction:ltr;display:inline-block;">+$0.2/إعلان</span>
+              <span style="font-size:12px;font-weight:800;color:#b45309;background:rgba(245,158,11,0.14);padding:2px 8px;border-radius:8px;direction:ltr;display:inline-block;" data-i18n="perAdBadge">+$0.2/إعلان</span>
             </div>
           </div>
-          <button class="btn btn-dark btn-sm watch-ad-trigger">📺 مشاهدة</button>
+          <button class="btn btn-dark btn-sm watch-ad-trigger" data-i18n="watchBtn">📺 مشاهدة</button>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-top:8px;">
-          <span>تقدم إعلانات اليوم</span>
+          <span data-i18n="todayAdsProgress">تقدم إعلانات اليوم</span>
           <span class="ads-today-text">0/10 إعلانات</span>
         </div>
         <div class="progress-bar"><div class="progress-fill ads-today-bar"></div></div>
@@ -1054,7 +1080,7 @@
         <div class="task-left">
           <div class="task-ico">📢</div>
           <div class="task-meta">
-            <h4>انضم إلى قناة Tetherly</h4>
+            <h4 data-i18n="joinChannel">انضم إلى قناة Tetherly</h4>
             <span class="reward">+$2.00</span>
           </div>
         </div>
@@ -1065,19 +1091,19 @@
     <!-- TAB 2: TASKS -->
     <section class="tab-pane" id="tab-tasks">
       <div class="hero-card">
-        <h2 style="font-size:22px;font-weight:900;margin-bottom:4px;">المهام</h2>
-        <p style="font-size:12px;color:#9ca3af;">أكمل مهام بسيطة، ثم استلم مكافآتك فوراً.</p>
+        <h2 style="font-size:22px;font-weight:900;margin-bottom:4px;" data-i18n="tasksTitle">المهام</h2>
+        <p style="font-size:12px;color:#9ca3af;" data-i18n="tasksSub">أكمل مهام بسيطة، ثم استلم مكافآتك فوراً.</p>
         <div class="hero-subgrid">
           <div class="hero-stat">
-            <small>مهام منجزة</small>
+            <small data-i18n="tasksDoneLbl">مهام منجزة</small>
             <strong id="tasksDoneStat">0 / 3</strong>
           </div>
           <div class="hero-stat">
-            <small>إجمالي المشاهدات</small>
-            <strong id="totalAdsStat">0 إعلان</strong>
+            <small data-i18n="totalViewsLbl">إجمالي المشاهدات</small>
+            <strong id="totalAdsStat">0</strong>
           </div>
           <div class="hero-stat">
-            <small>إجمالي الأرباح</small>
+            <small data-i18n="totalEarnedLbl">إجمالي الأرباح</small>
             <strong id="totalEarnedStat">$0.00</strong>
           </div>
         </div>
@@ -1086,10 +1112,10 @@
       <!-- AdsGram Card in Tasks -->
       <div class="card">
         <div class="card-head" style="margin-bottom:6px;">
-          <h3>شاهد إعلان</h3>
-          <span class="green-badge">+$2.00 يومياً</span>
+          <h3 data-i18n="watchAdTitle">شاهد إعلان</h3>
+          <span class="green-badge" data-i18n="dailyCapBadge">+$2.00 يومياً</span>
         </div>
-        <p style="font-size:12px;color:var(--muted);font-weight:600;">
+        <p style="font-size:12px;color:var(--muted);font-weight:600;" data-i18n="watchAdDescTasks">
           شاهد إعلاناً قصيراً واحصل على 0.20$ لكل إعلان (10 إعلانات يومياً).
         </p>
         <div class="adsgram-inner">
@@ -1097,13 +1123,13 @@
             <div class="adsgram-logo">A</div>
             <div>
               <div style="font-size:15px;font-weight:800;">Adsgram</div>
-              <span style="font-size:12px;font-weight:800;color:#b45309;background:rgba(245,158,11,0.14);padding:2px 8px;border-radius:8px;direction:ltr;display:inline-block;">+$0.2/إعلان</span>
+              <span style="font-size:12px;font-weight:800;color:#b45309;background:rgba(245,158,11,0.14);padding:2px 8px;border-radius:8px;direction:ltr;display:inline-block;" data-i18n="perAdBadge">+$0.2/إعلان</span>
             </div>
           </div>
-          <button class="btn btn-dark btn-sm watch-ad-trigger">📺 مشاهدة</button>
+          <button class="btn btn-dark btn-sm watch-ad-trigger" data-i18n="watchBtn">📺 مشاهدة</button>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin-top:8px;">
-          <span>إعلانات اليوم</span>
+          <span data-i18n="todayAdsProgress">تقدم إعلانات اليوم</span>
           <span class="ads-today-text">0/10 إعلانات</span>
         </div>
         <div class="progress-bar"><div class="progress-fill ads-today-bar"></div></div>
@@ -1114,7 +1140,7 @@
         <div class="task-left">
           <div class="task-ico">📢</div>
           <div class="task-meta">
-            <h4>انضم إلى قناة Tetherly</h4>
+            <h4 data-i18n="joinChannel">انضم إلى قناة Tetherly</h4>
             <span class="reward">+$2.00</span>
           </div>
         </div>
@@ -1128,14 +1154,14 @@
     <!-- TAB 3: SPIN WHEEL -->
     <section class="tab-pane" id="tab-spin">
       <div class="hero-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div>
-            <span style="font-size:11px;background:rgba(255,255,255,0.12);padding:3px 10px;border-radius:999px;">المكافأة اليومية</span>
-            <h2 style="font-size:24px;font-weight:900;margin-top:6px;">عجلة الحظ</h2>
-            <p style="font-size:12px;color:#9ca3af;">دوّر العجلة كل يوم واربح جوائز حتى $5</p>
+            <span style="font-size:11px;background:rgba(255,255,255,0.12);padding:3px 10px;border-radius:999px;" data-i18n="dailyRewardTag">المكافأة اليومية</span>
+            <h2 style="font-size:24px;font-weight:900;margin-top:6px;" data-i18n="spinTitle">عجلة الحظ</h2>
+            <p style="font-size:12px;color:#9ca3af;" data-i18n="spinSub">دوّر العجلة كل يوم واربح جوائز حتى $5</p>
           </div>
-          <div style="text-align:left;">
-            <small style="color:#9ca3af;font-size:11px;display:block;">اللفات المتبقية اليوم</small>
+          <div style="text-align:center;">
+            <small style="color:#9ca3af;font-size:11px;display:block;" data-i18n="spinsLeftLbl">اللفات المتبقية</small>
             <strong id="spinHeroCount" style="font-size:18px;color:#4ade80;">5/5</strong>
           </div>
         </div>
@@ -1152,46 +1178,42 @@
       <div class="wheel-stage">
         <div class="wheel-pointer"></div>
         <canvas id="wheelCanvas" width="320" height="320"></canvas>
-        <button class="wheel-spin-btn" id="spinBtn">دوّر</button>
+        <button class="wheel-spin-btn" id="spinBtn" data-i18n="spinBtn">دوّر</button>
       </div>
 
-      <p id="wheelHint" style="text-align:center;font-size:13px;color:var(--muted);font-weight:700;">
-        جاهز؟ اضغط على زر «دوّر» في المنتصف.
-      </p>
+      <p id="wheelHint" style="text-align:center;font-size:13px;color:var(--muted);font-weight:700;"></p>
 
       <div class="pending-prize-banner" id="pendingPrizeBanner">
         <div>
-          <strong id="pendingPrizeTitle" style="font-size:14px;">$0.00 بانتظارك</strong>
-          <div style="font-size:11px;color:var(--muted);">شاهد إعلاناً لاستلام جائزتك المعلقة</div>
+          <strong id="pendingPrizeTitle" style="font-size:14px;">$0.00</strong>
+          <div style="font-size:11px;color:var(--muted);" data-i18n="waitingPrizeSub">شاهد إعلاناً لاستلام جائزتك المعلقة</div>
         </div>
-        <button class="btn btn-dark btn-sm" id="reopenPrizeBtn">استلام</button>
+        <button class="btn btn-dark btn-sm" id="reopenPrizeBtn" data-i18n="claimBtn">استلام</button>
       </div>
     </section>
 
     <!-- TAB 4: REFERRALS -->
     <section class="tab-pane" id="tab-refs">
-      <h2 style="font-size:22px;font-weight:900;margin-bottom:12px;">دعوة الأصدقاء</h2>
+      <h2 style="font-size:22px;font-weight:900;margin-bottom:12px;" data-i18n="refsTitle">دعوة الأصدقاء</h2>
 
       <div class="card">
-        <h3 style="font-size:20px;font-weight:900;margin-bottom:6px;">ادعُ أصدقاءك، واربحوا معاً</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7;">
-          عن كل صديق جديد، احصل على <strong style="color:var(--text);">$0.50</strong> مكافأة يكفي أن ينضم عبر رابط دعوتك؛ وستحصل أيضاً على <strong style="color:var(--text);">10% من أرباحه</strong>.
-        </p>
+        <h3 style="font-size:20px;font-weight:900;margin-bottom:6px;" data-i18n="refsHeading">ادعُ أصدقاءك، واربحوا معاً</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;" id="refsDescText"></p>
 
         <div class="ref-link-row">
-          <div class="ref-link-text" id="refLinkText">جاري التوليد...</div>
-          <button class="btn btn-soft btn-sm" id="copyRefBtn">📋 نسخ</button>
+          <div class="ref-link-text" id="refLinkText">...</div>
+          <button class="btn btn-soft btn-sm" id="copyRefBtn" data-i18n="copyBtn">📋 نسخ</button>
         </div>
 
-        <button class="btn btn-dark" id="shareRefBtn">✈️ مشاركة مع الأصدقاء</button>
+        <button class="btn btn-dark" id="shareRefBtn" data-i18n="shareFriendsBtn">✈️ مشاركة مع الأصدقاء</button>
 
         <div class="row-2" style="margin-top:12px;">
           <div style="background:var(--card-soft);border-radius:14px;padding:12px;text-align:center;">
-            <small style="color:var(--muted);font-size:11px;display:block;">إجمالي المدعوين</small>
+            <small style="color:var(--muted);font-size:11px;display:block;" data-i18n="totalInvited">إجمالي المدعوين</small>
             <strong id="refCountBig" style="font-size:20px;font-weight:900;">0</strong>
           </div>
           <div style="background:var(--card-soft);border-radius:14px;padding:12px;text-align:center;">
-            <small style="color:var(--muted);font-size:11px;display:block;">إجمالي الأرباح</small>
+            <small style="color:var(--muted);font-size:11px;display:block;" data-i18n="totalEarnedLbl">إجمالي الأرباح</small>
             <strong id="refEarnBig" style="font-size:20px;font-weight:900;direction:ltr;display:inline-block;">$0.00</strong>
           </div>
         </div>
@@ -1199,27 +1221,27 @@
 
       <div class="card">
         <div class="card-head">
-          <h3>أصدقاؤك (<span id="friendsHeaderCount">0</span>)</h3>
+          <h3><span data-i18n="yourFriends">أصدقاؤك</span> (<span id="friendsHeaderCount">0</span>)</h3>
         </div>
-        <div id="refsList"><div class="empty-msg">لا يوجد أصدقاء مدعوون بعد.</div></div>
+        <div id="refsList"><div class="empty-msg" data-i18n="noFriends">لا يوجد أصدقاء مدعوون بعد.</div></div>
       </div>
     </section>
 
     <!-- TAB 5: WALLET -->
     <section class="tab-pane" id="tab-wallet">
       <div class="hero-card">
-        <div style="font-size:13px;color:#9ca3af;font-weight:700;margin-bottom:6px;">إجمالي الرصيد</div>
+        <div style="font-size:13px;color:#9ca3af;font-weight:700;margin-bottom:6px;" data-i18n="totalBalance">إجمالي الرصيد</div>
         <div class="hero-balance" style="margin-bottom:14px;">
           <span class="num" id="walletBalance">$0.00</span>
-          <span class="cur">دولار أمريكي</span>
+          <span class="cur" data-i18n="currency">دولار أمريكي</span>
         </div>
         <div class="hero-subgrid two">
           <div class="hero-stat">
-            <small>إجمالي المسحوب</small>
+            <small data-i18n="totalWithdrawn">إجمالي المسحوب</small>
             <strong id="totalWithdrawnStat">$0.00</strong>
           </div>
           <div class="hero-stat">
-            <small>الرصيد المعلّق</small>
+            <small data-i18n="pendingBal">الرصيد المعلّق</small>
             <strong id="pendingWithdrawStat">$0.00</strong>
           </div>
         </div>
@@ -1228,44 +1250,42 @@
       <!-- Withdraw Form -->
       <div class="card">
         <div class="card-head" style="margin-bottom:6px;">
-          <h3>💳 طلب سحب</h3>
+          <h3 data-i18n="withdrawReqTitle">💳 طلب سحب</h3>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">اختر طريقة الدفع وأدخل بياناتك.</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" data-i18n="withdrawReqSub">اختر طريقة الدفع وأدخل بياناتك.</p>
 
         <div class="method-grid">
           <button type="button" class="method-card selected" data-method="USDT TRC20">
-            <span class="m-ico">₮</span>عملات رقمية USDT
+            <span class="m-ico">₮</span><span data-i18n="methodCrypto">عملات رقمية USDT</span>
           </button>
           <button type="button" class="method-card" data-method="PayPal">
-            <span class="m-ico">🅿️</span>PayPal
+            <span class="m-ico">🅿️</span><span>PayPal</span>
           </button>
-          <button type="button" class="method-card" data-method="رصيد هاتف">
-            <span class="m-ico">📱</span>رصيد هاتف
+          <button type="button" class="method-card" data-method="Mobile Credit">
+            <span class="m-ico">📱</span><span data-i18n="methodPhone">رصيد هاتف</span>
           </button>
         </div>
 
         <div class="input-wrap">
-          <label>المبلغ ($)</label>
+          <label data-i18n="amountLbl">المبلغ ($)</label>
           <div class="input-box">
             <span style="font-weight:900;color:var(--muted);">$</span>
-            <input type="number" step="0.01" id="withdrawAmount" placeholder="مثال: 10.00" />
-            <button type="button" class="btn btn-soft btn-sm" id="maxAmtBtn">الحد الأقصى</button>
+            <input type="number" step="0.01" id="withdrawAmount" placeholder="10.00" />
+            <button type="button" class="btn btn-soft btn-sm" id="maxAmtBtn" data-i18n="maxBtn">الحد الأقصى</button>
           </div>
-          <small style="color:var(--muted);font-size:11px;display:block;margin-top:4px;" id="availHint">
-            الرصيد المتاح: $0.00 • الحد الأدنى للسحب: $10.00
-          </small>
+          <small style="color:var(--muted);font-size:11px;display:block;margin-top:4px;" id="availHint"></small>
         </div>
 
         <div class="input-wrap">
-          <label id="addressLabel">عنوان محفظة USDT TRC20</label>
+          <label id="addressLabel"></label>
           <div class="input-box">
-            <input type="text" id="walletAddress" placeholder="أدخل عنوان TRC20 (يبدأ بـ T)" />
-            <button type="button" class="btn btn-soft btn-sm" id="pasteAddrBtn">لصق</button>
+            <input type="text" id="walletAddress" />
+            <button type="button" class="btn btn-soft btn-sm" id="pasteAddrBtn" data-i18n="pasteBtn">لصق</button>
           </div>
         </div>
 
-        <button class="btn btn-dark" id="submitWithdrawBtn">↓ إرسال طلب السحب</button>
-        <p id="withdrawLockedMsg" style="text-align:center;font-size:12px;color:var(--danger);font-weight:700;margin-top:8px;">
+        <button class="btn btn-dark" id="submitWithdrawBtn" data-i18n="submitWithdraw">↓ إرسال طلب السحب</button>
+        <p id="withdrawLockedMsg" style="text-align:center;font-size:12px;color:var(--danger);font-weight:700;margin-top:8px;" data-i18n="lockedMsg">
           أكمل الشروط أدناه لتفعيل السحب.
         </p>
       </div>
@@ -1273,38 +1293,38 @@
       <!-- 4 Withdrawal Requirements -->
       <div class="card">
         <div class="card-head" style="margin-bottom:6px;">
-          <h3>✅ متطلبات السحب</h3>
+          <h3 data-i18n="reqsTitle">✅ متطلبات السحب</h3>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">أكمل كل خطوة أدناه لتفعيل السحب.</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" data-i18n="reqsSub">أكمل كل خطوة أدناه لتفعيل السحب.</p>
 
         <div class="req-row fail" id="reqBalance">
           <div>
-            <strong style="font-size:13px;display:block;">حد أدنى للرصيد $10.00</strong>
-            <small id="reqBalanceSub" style="color:var(--muted);font-size:11px;">رصيدك: $0.00</small>
+            <strong style="font-size:13px;display:block;" data-i18n="reqBalTitle">حد أدنى للرصيد $10.00</strong>
+            <small id="reqBalanceSub" style="color:var(--muted);font-size:11px;"></small>
           </div>
-          <span class="req-status" id="reqBalanceStatus">غير مكتمل</span>
+          <span class="req-status" id="reqBalanceStatus"></span>
         </div>
 
         <div class="req-row fail" id="reqRefs">
           <div>
-            <strong style="font-size:13px;display:block;">دعوة 3 أصدقاء</strong>
-            <small id="reqRefsSub" style="color:var(--muted);font-size:11px;">الأصدقاء المدعوون: 0</small>
+            <strong style="font-size:13px;display:block;" data-i18n="reqRefsTitle">دعوة 3 أصدقاء</strong>
+            <small id="reqRefsSub" style="color:var(--muted);font-size:11px;"></small>
           </div>
           <span class="req-status" id="reqRefsStatus">0 / 3</span>
         </div>
 
         <div class="req-row fail" id="reqTasks">
           <div>
-            <strong style="font-size:13px;display:block;">أكمل جميع المهام</strong>
-            <small id="reqTasksSub" style="color:var(--muted);font-size:11px;">المهام المنجزة: 0 / 3</small>
+            <strong style="font-size:13px;display:block;" data-i18n="reqTasksTitle">أكمل جميع المهام</strong>
+            <small id="reqTasksSub" style="color:var(--muted);font-size:11px;"></small>
           </div>
           <span class="req-status" id="reqTasksStatus">0 / 3</span>
         </div>
 
         <div class="req-row fail" id="reqAds">
           <div>
-            <strong style="font-size:13px;display:block;">مشاهدة 50 إعلانات</strong>
-            <small id="reqAdsSub" style="color:var(--muted);font-size:11px;">الإعلانات المشاهدة: 0</small>
+            <strong style="font-size:13px;display:block;" data-i18n="reqAdsTitle">مشاهدة 50 إعلاناً</strong>
+            <small id="reqAdsSub" style="color:var(--muted);font-size:11px;"></small>
           </div>
           <span class="req-status" id="reqAdsStatus">0 / 50</span>
         </div>
@@ -1312,8 +1332,8 @@
 
       <!-- Withdraw History -->
       <div class="card">
-        <div class="card-head"><h3>🧾 سجل السحوبات</h3></div>
-        <div id="withdrawHistory"><div class="empty-msg">لا توجد سحوبات بعد</div></div>
+        <div class="card-head"><h3 data-i18n="historyTitle">🧾 سجل السحوبات</h3></div>
+        <div id="withdrawHistory"><div class="empty-msg" data-i18n="noHistory">لا توجد سحوبات بعد</div></div>
       </div>
     </section>
   </div>
@@ -1321,72 +1341,85 @@
   <!-- Bottom Floating Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-      <span class="ico">🏠</span><span>الرئيسية</span>
+      <span class="ico">🏠</span><span data-i18n="navHome">الرئيسية</span>
     </button>
     <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">
-      <span class="ico">☑️</span><span>المهام</span>
+      <span class="ico">☑️</span><span data-i18n="navTasks">المهام</span>
     </button>
     <button class="nav-btn" data-tab="spin" onclick="switchTab('spin')">
-      <span class="ico">🎡</span><span>العجلة</span>
+      <span class="ico">🎡</span><span data-i18n="navSpin">العجلة</span>
     </button>
     <button class="nav-btn" data-tab="refs" onclick="switchTab('refs')">
-      <span class="ico">👥</span><span>الأصدقاء</span>
+      <span class="ico">👥</span><span data-i18n="navRefs">الأصدقاء</span>
     </button>
     <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">
-      <span class="ico">💼</span><span>المحفظة</span>
+      <span class="ico">💼</span><span data-i18n="navWallet">المحفظة</span>
     </button>
   </nav>
 
-  <!-- Spin Prize Claim Modal (Watch Ad & Claim) -->
+  <!-- Language Picker Modal -->
+  <div class="modal-bg" id="langModal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <h3 data-i18n="chooseLang">اختر اللغة</h3>
+        <button class="btn btn-soft btn-sm" id="closeLangBtn" data-i18n="closeBtn">إغلاق</button>
+      </div>
+      <button class="lang-opt" data-set-lang="ar"><span>🇩🇿 العربية</span><span>AR</span></button>
+      <button class="lang-opt" data-set-lang="en"><span>🇬🇧 English</span><span>EN</span></button>
+      <button class="lang-opt" data-set-lang="fr"><span>🇫🇷 Français</span><span>FR</span></button>
+    </div>
+  </div>
+
+  <!-- Spin Prize Claim Modal -->
   <div class="modal-bg" id="prizeModal">
     <div class="modal-card" style="text-align:center;">
       <div style="font-size:46px;margin-bottom:6px;">😊</div>
-      <h3 style="font-size:18px;font-weight:800;">لقد ربحت!</h3>
+      <h3 style="font-size:18px;font-weight:800;" data-i18n="youWon">لقد ربحت!</h3>
       <div id="prizeModalAmount" style="font-size:38px;font-weight:900;margin:8px 0;direction:ltr;">+$0.1</div>
-      <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;color:var(--muted);margin-bottom:14px;">
+      <div style="background:var(--card-soft);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;color:var(--muted);margin-bottom:14px;" data-i18n="watchToClaim">
         شاهد إعلاناً لاستلام جائزتك.
       </div>
-      <button class="btn btn-dark" id="claimPrizeWithAdBtn">📺 شاهد إعلان & استلم</button>
-      <button class="btn btn-soft" id="dismissPrizeBtn" style="margin-top:8px;">لاحقاً</button>
+      <button class="btn btn-dark" id="claimPrizeWithAdBtn" data-i18n="watchAndClaim">📺 شاهد إعلان & استلم</button>
+      <button class="btn btn-soft" id="dismissPrizeBtn" style="margin-top:8px;" data-i18n="later">لاحقاً</button>
     </div>
   </div>
 
-  <!-- Demo Ad Modal (Works until AdsGram Block ID is added) -->
+  <!-- Demo Ad Modal -->
   <div class="modal-bg" id="demoAdModal">
     <div class="modal-card" style="text-align:center;">
       <div style="font-size:38px;margin-bottom:6px;">📺</div>
-      <h3 style="margin-bottom:6px;">إعلان تجريبي (AdsGram)</h3>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
-        وضع معاينة مؤقت حتى تضع رقم <b>Block ID</b> الخاص بك في AdsGram.
+      <h3 style="margin-bottom:6px;" data-i18n="demoAdTitle">إعلان تجريبي (AdsGram)</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;" data-i18n="demoAdDesc">
+        وضع معاينة مؤقت حتى تضع رقم Block ID الخاص بك في AdsGram.
       </p>
       <div id="demoAdTimer" style="font-size:32px;font-weight:900;color:var(--accent);margin-bottom:14px;">5</div>
-      <button class="btn btn-dark" id="demoAdCloseBtn" disabled>انتظر انتهاء الإعلان...</button>
+      <button class="btn btn-dark" id="demoAdCloseBtn" disabled></button>
     </div>
   </div>
 
-  <!-- Admin Panel Modal (ADMIN_ID only) -->
+  <!-- Admin Panel Modal -->
   <div class="modal-bg" id="adminModal">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-        <h3>🛡️ لوحة الأدمن</h3>
-        <button class="btn btn-soft btn-sm" id="closeAdminBtn">إغلاق</button>
+        <h3 data-i18n="adminPanel">🛡️ لوحة الأدمن</h3>
+        <button class="btn btn-soft btn-sm" id="closeAdminBtn" data-i18n="closeBtn">إغلاق</button>
       </div>
       <div class="hero-subgrid" style="margin-top:0;margin-bottom:14px;">
         <div class="hero-stat" style="background:var(--card-soft);color:var(--text);">
-          <small>المستخدمون</small><strong id="adminUsers">0</strong>
+          <small data-i18n="adminUsersLbl">المستخدمون</small><strong id="adminUsers">0</strong>
         </div>
         <div class="hero-stat" style="background:var(--card-soft);color:var(--text);">
-          <small>معلق</small><strong id="adminPending">0</strong>
+          <small data-i18n="adminPendingLbl">معلق</small><strong id="adminPending">0</strong>
         </div>
         <div class="hero-stat" style="background:var(--card-soft);color:var(--text);">
-          <small>مدفوع</small><strong id="adminPaid">$0</strong>
+          <small data-i18n="adminPaidLbl">مدفوع</small><strong id="adminPaid">$0</strong>
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong>طلبات السحب</strong>
-        <button class="btn btn-soft btn-sm" id="refreshAdminBtn">🔄 تحديث</button>
+        <strong data-i18n="adminWdsTitle">طلبات السحب</strong>
+        <button class="btn btn-soft btn-sm" id="refreshAdminBtn" data-i18n="refreshBtn">🔄 تحديث</button>
       </div>
-      <div id="adminList"><div class="empty-msg">جاري التحميل...</div></div>
+      <div id="adminList"><div class="empty-msg">...</div></div>
     </div>
   </div>
 
@@ -1409,19 +1442,440 @@
       DAILY_REWARDS: [0.3, 0.4, 0.5, 0.8, 1.0, 2.0, 3.0],
       DAILY_SPINS: 5,
       REFERRAL_REWARD: 0.50,
-      REFERRAL_COMMISSION: 0.10, // 10% من أرباح الصديق
+      REFERRAL_COMMISSION: 0.10,
       MIN_WITHDRAW: 10.00,
       REQ_REFERRALS: 3,
       REQ_TOTAL_ADS: 50
     };
 
-    const EXTRA_TASKS = [
-      { id: "share_bot", icon: "✈️", title: "شارك البوت مع صديق", reward: 0.10, action: "share" },
-      { id: "copy_bio", icon: "🔗", title: "انسخ رابط الدعوة لنبذتك", reward: 0.10, action: "copy" }
-    ];
-    const TOTAL_TASKS_COUNT = 1 + EXTRA_TASKS.length; // القناة + المهام الإضافية
+    // ================== قاموس اللغات (عربي / إنجليزي / فرنسي) ==================
+    const I18N = {
+      ar: {
+        dir: "rtl",
+        loading: "جاري تحميل Tetherly...",
+        welcome: "مرحباً بك",
+        admin: "🛡️ الأدمن",
+        adminPanel: "🛡️ لوحة الأدمن",
+        chooseLang: "اختر اللغة",
+        closeBtn: "إغلاق",
+        totalBalance: "إجمالي الرصيد",
+        todayEarned: (a) => `+$${a} اليوم`,
+        currency: "دولار أمريكي",
+        withdraw: "↓ سحب",
+        inviteFriends: "👥 دعوة أصدقاء",
+        dailyCheckin: "تسجيل الوصول اليومي",
+        streakText: (n) => `🔥 ${n} يوم متتالي`,
+        dayN: (n) => `اليوم ${n}`,
+        dailyClaimed: "✅ تم استلام مكافأة اليوم",
+        claimDaily: (a) => `🎁 استلام مكافأة اليوم (+$${a})`,
+        live: "مباشر",
+        withdrewVerb: "سحب",
+        watchAdTitle: "شاهد إعلان",
+        dailyCapBadge: "+$2.00 يومياً",
+        watchAdDesc: "شاهد إعلاناً قصيراً واحصل على $0.20 لكل إعلان.",
+        watchAdDescTasks: "شاهد إعلاناً قصيراً واحصل على $0.20 لكل إعلان (10 إعلانات يومياً).",
+        perAdBadge: "+$0.2/إعلان",
+        watchBtn: "📺 مشاهدة",
+        todayAdsProgress: "تقدم إعلانات اليوم",
+        adsTodayCount: (a, m) => `${a}/${m} إعلانات`,
+        joinChannel: "انضم إلى قناة Tetherly",
+        joinBtn: "انضمام",
+        joinedBtn: "تم الانضمام ✓",
+        verifyClaimBtn: "تحقق واستلم",
+        tasksTitle: "المهام",
+        tasksSub: "أكمل مهام بسيطة، ثم استلم مكافآتك فوراً.",
+        tasksDoneLbl: "مهام منجزة",
+        totalViewsLbl: "إجمالي المشاهدات",
+        adsUnit: (n) => `${n} إعلان`,
+        totalEarnedLbl: "إجمالي الأرباح",
+        taskShare: "شارك البوت مع صديق",
+        taskCopy: "انسخ رابط الدعوة لنبذتك",
+        doneBtn: "تم ✓",
+        doBtn: "تنفيذ",
+        dailyRewardTag: "المكافأة اليومية",
+        spinTitle: "عجلة الحظ",
+        spinSub: "دوّر العجلة كل يوم واربح جوائز حتى $5",
+        spinsLeftLbl: "اللفات المتبقية",
+        spinsChip: (n) => `${n} لفات`,
+        spinBtn: "دوّر",
+        wheelReady: "جاهز؟ اضغط على زر «دوّر» في المنتصف.",
+        wheelSpinning: "العجلة تدور...",
+        waitingPrize: (a) => `$${a} بانتظارك`,
+        waitingPrizeSub: "شاهد إعلاناً لاستلام جائزتك المعلقة",
+        claimBtn: "استلام",
+        youWon: "لقد ربحت!",
+        watchToClaim: "شاهد إعلاناً لاستلام جائزتك.",
+        watchAndClaim: "📺 شاهد إعلان & استلم",
+        later: "لاحقاً",
+        refsTitle: "دعوة الأصدقاء",
+        refsHeading: "ادعُ أصدقاءك، واربحوا معاً",
+        refsDesc: 'عن كل صديق جديد، احصل على <strong style="color:var(--text);">$0.50</strong> مكافأة يكفي أن ينضم عبر رابط دعوتك؛ وستحصل أيضاً على <strong style="color:var(--text);">10% من أرباحه</strong>.',
+        copyBtn: "📋 نسخ",
+        shareFriendsBtn: "✈️ مشاركة مع الأصدقاء",
+        totalInvited: "إجمالي المدعوين",
+        yourFriends: "أصدقاؤك",
+        noFriends: "لا يوجد أصدقاء مدعوون بعد.",
+        totalWithdrawn: "إجمالي المسحوب",
+        pendingBal: "الرصيد المعلّق",
+        withdrawReqTitle: "💳 طلب سحب",
+        withdrawReqSub: "اختر طريقة الدفع وأدخل بياناتك.",
+        methodCrypto: "عملات رقمية USDT",
+        methodPhone: "رصيد هاتف",
+        amountLbl: "المبلغ ($)",
+        amountPh: "مثال: 10.00",
+        maxBtn: "الحد الأقصى",
+        availHint: (b, m) => `الرصيد المتاح: $${b} • الحد الأدنى للسحب: $${m}`,
+        pasteBtn: "لصق",
+        submitWithdraw: "↓ إرسال طلب السحب",
+        lockedMsg: "أكمل الشروط أدناه لتفعيل السحب.",
+        reqsTitle: "✅ متطلبات السحب",
+        reqsSub: "أكمل كل خطوة أدناه لتفعيل السحب.",
+        reqBalTitle: "حد أدنى للرصيد $10.00",
+        reqBalSub: (b) => `رصيدك: $${b}`,
+        reqRefsTitle: "دعوة 3 أصدقاء",
+        reqRefsSub: (n) => `الأصدقاء المدعوون: ${n}`,
+        reqTasksTitle: "أكمل جميع المهام",
+        reqTasksSub: (d, t) => `المهام المنجزة: ${d} / ${t}`,
+        reqAdsTitle: "مشاهدة 50 إعلاناً",
+        reqAdsSub: (n) => `الإعلانات المشاهدة: ${n}`,
+        historyTitle: "🧾 سجل السحوبات",
+        noHistory: "لا توجد سحوبات بعد",
+        navHome: "الرئيسية",
+        navTasks: "المهام",
+        navSpin: "العجلة",
+        navRefs: "الأصدقاء",
+        navWallet: "المحفظة",
+        demoAdTitle: "إعلان تجريبي (AdsGram)",
+        demoAdDesc: "وضع معاينة مؤقت حتى تضع رقم Block ID الخاص بك في AdsGram.",
+        demoWait: "انتظر انتهاء الإعلان...",
+        demoClaim: "استلام المكافأة ✓",
+        adminUsersLbl: "المستخدمون",
+        adminPendingLbl: "معلق",
+        adminPaidLbl: "مدفوع",
+        adminWdsTitle: "طلبات السحب",
+        refreshBtn: "🔄 تحديث",
+        adminApprove: "✓ تم الدفع",
+        adminReject: "✕ رفض وإرجاع",
+        noWds: "لا توجد طلبات سحب حالياً.",
+        stPending: "قيد المراجعة",
+        stApproved: "تم الدفع",
+        stRejected: "مرفوض",
+        methods: {
+          "USDT TRC20": { label: "عنوان محفظة USDT TRC20", ph: "أدخل عنوان TRC20 مكوّن من 34 حرفاً يبدأ بـ T" },
+          "PayPal": { label: "البريد الإلكتروني لحساب PayPal", ph: "example@email.com" },
+          "Mobile Credit": { label: "رقم الهاتف والشبكة", ph: "مثال: 06XXXXXXXX - Mobilis" }
+        },
+        tAdsMax: "أكملت 10/10 إعلانات اليوم، عد غداً!",
+        tAdCredited: (a) => `+$${a} أُضيفت لرصيدك!`,
+        tAdFail: "لم يكتمل الإعلان",
+        tDailyOk: (a) => `تم استلام مكافأة اليوم +$${a}!`,
+        tChJoinHint: "اشترك في القناة ثم ارجع واضغط «تحقق واستلم»",
+        tChWait: "يرجى الانضمام للقناة أولاً ثم المحاولة بعد ثوانٍ",
+        tChOk: (a) => `مبروك! +$${a} أُضيفت لرصيدك 🎉`,
+        tTaskOk: (a) => `تم إكمال المهمة +$${a}!`,
+        tSpinWon: (a) => `🎉 تم إضافة +$${a} لرصيدك!`,
+        tSpinNeedAd: "يجب إكمال الإعلان لاستلام جائزتك",
+        tCopied: "تم نسخ رابط دعوتك!",
+        tCopyManual: "انسخ الرابط يدوياً",
+        tPasteManual: "الصق العنوان يدوياً داخل الخانة",
+        tReqsFail: "أكمل جميع متطلبات السحب الأربعة أولاً!",
+        tMinWd: (m) => `الحد الأدنى للسحب هو $${m}`,
+        tNoBal: "المبلغ أكبر من رصيدك المتاح",
+        tBadAddr: "أدخل بيانات السحب بشكل صحيح",
+        tBadTrc: "يرجى إدخال عنوان TRC20 صحيح يبدأ بحرف T",
+        tWdOk: "تم إرسال طلب السحب بنجاح! قيد المراجعة.",
+        tErr: "حدث خطأ، حاول مجدداً",
+        tShareMsg: "اربح USDT مجاناً مع Tetherly عبر مشاهدة الإعلانات وعجلة الحظ:"
+      },
+      en: {
+        dir: "ltr",
+        loading: "Loading Tetherly...",
+        welcome: "Welcome back",
+        admin: "🛡️ Admin",
+        adminPanel: "🛡️ Admin Panel",
+        chooseLang: "Choose Language",
+        closeBtn: "Close",
+        totalBalance: "Total Balance",
+        todayEarned: (a) => `+$${a} today`,
+        currency: "USD",
+        withdraw: "↓ Withdraw",
+        inviteFriends: "👥 Invite",
+        dailyCheckin: "Daily Check-in",
+        streakText: (n) => `🔥 ${n} day streak`,
+        dayN: (n) => `Day ${n}`,
+        dailyClaimed: "✅ Today's reward claimed",
+        claimDaily: (a) => `🎁 Claim Today (+$${a})`,
+        live: "Live",
+        withdrewVerb: "withdrew",
+        watchAdTitle: "Watch Ad",
+        dailyCapBadge: "+$2.00 daily",
+        watchAdDesc: "Watch a short ad and earn $0.20 per ad.",
+        watchAdDescTasks: "Watch a short ad and earn $0.20 per ad (10 ads daily).",
+        perAdBadge: "+$0.2/ad",
+        watchBtn: "📺 Watch",
+        todayAdsProgress: "Today's Ads",
+        adsTodayCount: (a, m) => `${a}/${m} ads`,
+        joinChannel: "Join Tetherly Channel",
+        joinBtn: "Join",
+        joinedBtn: "Joined ✓",
+        verifyClaimBtn: "Verify & Claim",
+        tasksTitle: "Tasks",
+        tasksSub: "Complete simple tasks and claim instant rewards.",
+        tasksDoneLbl: "Completed",
+        totalViewsLbl: "Total Views",
+        adsUnit: (n) => `${n} ads`,
+        totalEarnedLbl: "Total Earned",
+        taskShare: "Share bot with a friend",
+        taskCopy: "Copy invite link to bio",
+        doneBtn: "Done ✓",
+        doBtn: "Start",
+        dailyRewardTag: "Daily Reward",
+        spinTitle: "Lucky Wheel",
+        spinSub: "Spin daily and win prizes up to $5",
+        spinsLeftLbl: "Spins Left",
+        spinsChip: (n) => `${n} spins`,
+        spinBtn: "Spin",
+        wheelReady: "Ready? Tap 'Spin' in the center.",
+        wheelSpinning: "Spinning...",
+        waitingPrize: (a) => `$${a} waiting for you`,
+        waitingPrizeSub: "Watch an ad to claim your pending prize",
+        claimBtn: "Claim",
+        youWon: "You Won!",
+        watchToClaim: "Watch an ad to claim your reward.",
+        watchAndClaim: "📺 Watch Ad & Claim",
+        later: "Later",
+        refsTitle: "Invite Friends",
+        refsHeading: "Invite friends, earn together",
+        refsDesc: 'Earn <strong style="color:var(--text);">$0.50</strong> bonus for every friend who joins via your link, plus <strong style="color:var(--text);">10% of their earnings</strong>.',
+        copyBtn: "📋 Copy",
+        shareFriendsBtn: "✈️ Share with Friends",
+        totalInvited: "Total Invited",
+        yourFriends: "Your Friends",
+        noFriends: "No invited friends yet.",
+        totalWithdrawn: "Total Withdrawn",
+        pendingBal: "Pending",
+        withdrawReqTitle: "💳 Withdraw Request",
+        withdrawReqSub: "Select a payout method and enter your details.",
+        methodCrypto: "USDT Crypto",
+        methodPhone: "Mobile Credit",
+        amountLbl: "Amount ($)",
+        amountPh: "e.g. 10.00",
+        maxBtn: "MAX",
+        availHint: (b, m) => `Available: $${b} • Min withdraw: $${m}`,
+        pasteBtn: "Paste",
+        submitWithdraw: "↓ Submit Withdrawal",
+        lockedMsg: "Complete the requirements below to unlock payout.",
+        reqsTitle: "✅ Withdrawal Requirements",
+        reqsSub: "Complete every step below to unlock withdrawal.",
+        reqBalTitle: "Minimum balance $10.00",
+        reqBalSub: (b) => `Your balance: $${b}`,
+        reqRefsTitle: "Invite 3 friends",
+        reqRefsSub: (n) => `Invited friends: ${n}`,
+        reqTasksTitle: "Complete all tasks",
+        reqTasksSub: (d, t) => `Completed: ${d} / ${t}`,
+        reqAdsTitle: "Watch 50 ads",
+        reqAdsSub: (n) => `Ads watched: ${n}`,
+        historyTitle: "🧾 Withdrawal History",
+        noHistory: "No withdrawals yet",
+        navHome: "Home",
+        navTasks: "Tasks",
+        navSpin: "Wheel",
+        navRefs: "Friends",
+        navWallet: "Wallet",
+        demoAdTitle: "Preview Ad (AdsGram)",
+        demoAdDesc: "Temporary preview until you add your AdsGram Block ID.",
+        demoWait: "Please wait...",
+        demoClaim: "Claim Reward ✓",
+        adminUsersLbl: "Users",
+        adminPendingLbl: "Pending",
+        adminPaidLbl: "Paid",
+        adminWdsTitle: "Withdrawal Requests",
+        refreshBtn: "🔄 Refresh",
+        adminApprove: "✓ Approve",
+        adminReject: "✕ Reject & Refund",
+        noWds: "No withdrawal requests yet.",
+        stPending: "Pending",
+        stApproved: "Paid",
+        stRejected: "Rejected",
+        methods: {
+          "USDT TRC20": { label: "USDT TRC20 Wallet Address", ph: "Enter 34-char TRC20 address starting with T" },
+          "PayPal": { label: "PayPal Email Address", ph: "example@email.com" },
+          "Mobile Credit": { label: "Phone Number & Carrier", ph: "e.g. +213 6XXXXXXXX" }
+        },
+        tAdsMax: "You completed 10/10 ads today. Come back tomorrow!",
+        tAdCredited: (a) => `+$${a} added to your balance!`,
+        tAdFail: "Ad was not completed",
+        tDailyOk: (a) => `Daily bonus +$${a} claimed!`,
+        tChJoinHint: "Join the channel, then come back and tap 'Verify & Claim'",
+        tChWait: "Please join the channel first and try again in a few seconds",
+        tChOk: (a) => `Congrats! +$${a} added to your balance 🎉`,
+        tTaskOk: (a) => `Task completed +$${a}!`,
+        tSpinWon: (a) => `🎉 +$${a} added to your balance!`,
+        tSpinNeedAd: "Complete the ad to claim your prize",
+        tCopied: "Referral link copied!",
+        tCopyManual: "Copy the link manually",
+        tPasteManual: "Paste the address manually",
+        tReqsFail: "Complete all 4 withdrawal requirements first!",
+        tMinWd: (m) => `Minimum withdrawal is $${m}`,
+        tNoBal: "Amount exceeds your available balance",
+        tBadAddr: "Please enter valid payout details",
+        tBadTrc: "Enter a valid TRC20 address starting with T",
+        tWdOk: "Withdrawal request submitted! Under review.",
+        tErr: "An error occurred, please try again",
+        tShareMsg: "Earn free USDT on Tetherly by watching ads & spinning the wheel:"
+      },
+      fr: {
+        dir: "ltr",
+        loading: "Chargement de Tetherly...",
+        welcome: "Bon retour",
+        admin: "🛡️ Admin",
+        adminPanel: "🛡️ Panneau Admin",
+        chooseLang: "Choisir la langue",
+        closeBtn: "Fermer",
+        totalBalance: "Solde total",
+        todayEarned: (a) => `+$${a} aujourd'hui`,
+        currency: "USD",
+        withdraw: "↓ Retirer",
+        inviteFriends: "👥 Inviter",
+        dailyCheckin: "Connexion quotidienne",
+        streakText: (n) => `🔥 ${n} jours de suite`,
+        dayN: (n) => `Jour ${n}`,
+        dailyClaimed: "✅ Bonus du jour reçu",
+        claimDaily: (a) => `🎁 Réclamer (+$${a})`,
+        live: "Direct",
+        withdrewVerb: "a retiré",
+        watchAdTitle: "Regarder une pub",
+        dailyCapBadge: "+$2.00 / jour",
+        watchAdDesc: "Regardez une courte pub et gagnez $0.20 par pub.",
+        watchAdDescTasks: "Regardez une courte pub et gagnez $0.20 (10 pubs/jour).",
+        perAdBadge: "+$0.2/pub",
+        watchBtn: "📺 Voir",
+        todayAdsProgress: "Pubs du jour",
+        adsTodayCount: (a, m) => `${a}/${m} pubs`,
+        joinChannel: "Rejoindre le canal Tetherly",
+        joinBtn: "Rejoindre",
+        joinedBtn: "Rejoint ✓",
+        verifyClaimBtn: "Vérifier",
+        tasksTitle: "Tâches",
+        tasksSub: "Complétez des tâches simples et gagnez instantanément.",
+        tasksDoneLbl: "Terminées",
+        totalViewsLbl: "Vues totales",
+        adsUnit: (n) => `${n} pubs`,
+        totalEarnedLbl: "Total gagné",
+        taskShare: "Partager le bot avec un ami",
+        taskCopy: "Copier le lien d'invitation",
+        doneBtn: "Fait ✓",
+        doBtn: "Faire",
+        dailyRewardTag: "Bonus quotidien",
+        spinTitle: "Roue de la chance",
+        spinSub: "Tournez chaque jour et gagnez jusqu'à $5",
+        spinsLeftLbl: "Tours restants",
+        spinsChip: (n) => `${n} tours`,
+        spinBtn: "Tourner",
+        wheelReady: "Prêt ? Appuyez sur « Tourner » au centre.",
+        wheelSpinning: "La roue tourne...",
+        waitingPrize: (a) => `$${a} vous attend`,
+        waitingPrizeSub: "Regardez une pub pour réclamer votre gain",
+        claimBtn: "Réclamer",
+        youWon: "Vous avez gagné !",
+        watchToClaim: "Regardez une pub pour recevoir votre prix.",
+        watchAndClaim: "📺 Voir pub & Réclamer",
+        later: "Plus tard",
+        refsTitle: "Inviter des amis",
+        refsHeading: "Invitez vos amis, gagnez ensemble",
+        refsDesc: 'Gagnez <strong style="color:var(--text);">$0.50</strong> pour chaque ami inscrit via votre lien, plus <strong style="color:var(--text);">10% de ses gains</strong>.',
+        copyBtn: "📋 Copier",
+        shareFriendsBtn: "✈️ Partager avec des amis",
+        totalInvited: "Total invités",
+        yourFriends: "Vos amis",
+        noFriends: "Aucun ami invité pour le moment.",
+        totalWithdrawn: "Total retiré",
+        pendingBal: "En attente",
+        withdrawReqTitle: "💳 Demande de retrait",
+        withdrawReqSub: "Choisissez un mode de paiement et entrez vos infos.",
+        methodCrypto: "Crypto USDT",
+        methodPhone: "Crédit mobile",
+        amountLbl: "Montant ($)",
+        amountPh: "ex. 10.00",
+        maxBtn: "MAX",
+        availHint: (b, m) => `Disponible : $${b} • Minimum : $${m}`,
+        pasteBtn: "Coller",
+        submitWithdraw: "↓ Envoyer le retrait",
+        lockedMsg: "Complétez les conditions ci-dessous pour retirer.",
+        reqsTitle: "✅ Conditions de retrait",
+        reqsSub: "Complétez chaque étape pour débloquer le retrait.",
+        reqBalTitle: "Solde minimum $10.00",
+        reqBalSub: (b) => `Votre solde : $${b}`,
+        reqRefsTitle: "Inviter 3 amis",
+        reqRefsSub: (n) => `Amis invités : ${n}`,
+        reqTasksTitle: "Compléter toutes les tâches",
+        reqTasksSub: (d, t) => `Terminées : ${d} / ${t}`,
+        reqAdsTitle: "Regarder 50 pubs",
+        reqAdsSub: (n) => `Pubs regardées : ${n}`,
+        historyTitle: "🧾 Historique des retraits",
+        noHistory: "Aucun retrait pour le moment",
+        navHome: "Accueil",
+        navTasks: "Tâches",
+        navSpin: "Roue",
+        navRefs: "Amis",
+        navWallet: "Portefeuille",
+        demoAdTitle: "Pub d'aperçu (AdsGram)",
+        demoAdDesc: "Aperçu temporaire jusqu'à l'ajout de votre Block ID AdsGram.",
+        demoWait: "Veuillez patienter...",
+        demoClaim: "Réclamer ✓",
+        adminUsersLbl: "Utilisateurs",
+        adminPendingLbl: "En attente",
+        adminPaidLbl: "Payé",
+        adminWdsTitle: "Demandes de retrait",
+        refreshBtn: "🔄 Actualiser",
+        adminApprove: "✓ Approuver",
+        adminReject: "✕ Refuser",
+        noWds: "Aucune demande pour le moment.",
+        stPending: "En attente",
+        stApproved: "Payé",
+        stRejected: "Refusé",
+        methods: {
+          "USDT TRC20": { label: "Adresse USDT TRC20", ph: "Adresse TRC20 (34 caractères, commence par T)" },
+          "PayPal": { label: "Email PayPal", ph: "exemple@email.com" },
+          "Mobile Credit": { label: "Numéro et opérateur", ph: "ex. 06XXXXXXXX - Mobilis" }
+        },
+        tAdsMax: "Vous avez fini les 10/10 pubs du jour. Revenez demain !",
+        tAdCredited: (a) => `+$${a} ajoutés à votre solde !`,
+        tAdFail: "Publicité non terminée",
+        tDailyOk: (a) => `Bonus quotidien +$${a} reçu !`,
+        tChJoinHint: "Rejoignez le canal puis revenez cliquer sur « Vérifier »",
+        tChWait: "Rejoignez d'abord le canal et réessayez dans quelques secondes",
+        tChOk: (a) => `Bravo ! +$${a} ajoutés à votre solde 🎉`,
+        tTaskOk: (a) => `Tâche terminée +$${a} !`,
+        tSpinWon: (a) => `🎉 +$${a} ajoutés à votre solde !`,
+        tSpinNeedAd: "Terminez la pub pour recevoir votre gain",
+        tCopied: "Lien d'invitation copié !",
+        tCopyManual: "Copiez le lien manuellement",
+        tPasteManual: "Collez l'adresse manuellement",
+        tReqsFail: "Complétez d'abord les 4 conditions de retrait !",
+        tMinWd: (m) => `Le retrait minimum est de $${m}`,
+        tNoBal: "Montant supérieur à votre solde",
+        tBadAddr: "Entrez des informations valides",
+        tBadTrc: "Entrez une adresse TRC20 valide commençant par T",
+        tWdOk: "Demande envoyée ! En cours de vérification.",
+        tErr: "Une erreur est survenue, réessayez",
+        tShareMsg: "Gagnez des USDT gratuits sur Tetherly en regardant des pubs :"
+      }
+    };
 
-    // عجلة الحظ (نفس القيم بالضبط)
+    let currentLang = localStorage.getItem("tetherly_lang") || "ar";
+    if (!I18N[currentLang]) currentLang = "ar";
+    const t = (key, ...args) => {
+      const val = I18N[currentLang][key] ?? I18N.ar[key];
+      return typeof val === "function" ? val(...args) : val;
+    };
+
+    const EXTRA_TASKS = [
+      { id: "share_bot", icon: "✈️", titleKey: "taskShare", reward: 0.10, action: "share" },
+      { id: "copy_bio", icon: "🔗", titleKey: "taskCopy", reward: 0.10, action: "copy" }
+    ];
+    const TOTAL_TASKS_COUNT = 1 + EXTRA_TASKS.length;
+
     const WHEEL_SLICES = [
       { label: "$0.1", value: 0.1, bg: "#ffffff", fg: "#111418", weight: 42 },
       { label: "$0.2", value: 0.2, bg: "#f6f8fa", fg: "#111418", weight: 28 },
@@ -1480,7 +1934,7 @@
       if (u && u.id) {
         return {
           id: String(u.id),
-          firstName: u.first_name || "مستخدم",
+          firstName: u.first_name || "User",
           lastName: u.last_name || "",
           username: u.username || "",
           photoUrl: u.photo_url || ""
@@ -1491,7 +1945,7 @@
         localId = "demo_" + Math.floor(100000 + Math.random() * 900000);
         localStorage.setItem("tetherly_demo_uid", localId);
       }
-      return { id: localId, firstName: "زائر تجريبي", lastName: "", username: "preview", photoUrl: "" };
+      return { id: localId, firstName: "Demo User", lastName: "", username: "preview", photoUrl: "" };
     }
 
     function getStartParam() {
@@ -1509,7 +1963,43 @@
     let pendingSpinPrize = Number(localStorage.getItem("pending_spin_" + currentUser.id) || 0);
     let channelClickedAt = Number(localStorage.getItem("ch_click_" + currentUser.id) || 0);
 
-    // ================== إضافة رصيد + عمولة 10% لصاحب الإحالة ==================
+    // ================== تطبيق اللغة ==================
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "ar";
+      localStorage.setItem("tetherly_lang", currentLang);
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = I18N[currentLang].dir;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        const txt = t(key);
+        if (typeof txt === "string") el.textContent = txt;
+      });
+
+      document.getElementById("refsDescText").innerHTML = t("refsDesc");
+      document.getElementById("withdrawAmount").placeholder = t("amountPh");
+      document.getElementById("wheelHint").textContent = isSpinning ? t("wheelSpinning") : t("wheelReady");
+
+      const verb = t("withdrewVerb");
+      document.getElementById("liveTicker").textContent =
+        `↓ Amine DZ ${verb} $10.00   •   ↓ Youssef K ${verb} $14.85   •   ↓ Karim B ${verb} $12.50   •   ↓ Sara M ${verb} $20.15   •   ↓ Mehdi T ${verb} $10.00`;
+
+      updateMethodFields();
+
+      document.querySelectorAll("[data-set-lang]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.setLang === currentLang);
+      });
+
+      if (userData) renderAll();
+    }
+
+    function updateMethodFields() {
+      const info = I18N[currentLang].methods[selectedMethod] || I18N[currentLang].methods["USDT TRC20"];
+      document.getElementById("addressLabel").textContent = info.label;
+      document.getElementById("walletAddress").placeholder = info.ph;
+    }
+
+    // ================== إضافة رصيد + عمولة 10% ==================
     async function creditUser(amount, extraUpdates = {}) {
       const today = todayKey();
       const userRef = doc(db, "users", currentUser.id);
@@ -1533,7 +2023,6 @@
       userData.balance = Number(userData.balance || 0) + amount;
       userData.totalEarned = Number(userData.totalEarned || 0) + amount;
 
-      // عمولة 10% للداعي إن وُجد
       if (userData.referredBy && amount > 0) {
         const comm = Number((amount * CONFIG.REFERRAL_COMMISSION).toFixed(4));
         if (comm > 0) {
@@ -1621,13 +2110,13 @@
       }
     }
 
-    // ================== عرض الإعلان (AdsGram أو معاينة) ==================
+    // ================== عرض الإعلان ==================
     function showRewardedAd() {
       return new Promise((resolve, reject) => {
         if (CONFIG.ADSGRAM_BLOCK_ID && window.Adsgram) {
           try {
             const ctrl = window.Adsgram.init({ blockId: String(CONFIG.ADSGRAM_BLOCK_ID) });
-            ctrl.show().then(() => resolve(true)).catch(() => reject(new Error("لم يتم إكمال الإعلان")));
+            ctrl.show().then(() => resolve(true)).catch(() => reject(new Error(t("tAdFail"))));
           } catch (e) { reject(e); }
           return;
         }
@@ -1637,7 +2126,7 @@
         let sec = 5;
         timerEl.textContent = sec;
         closeBtn.disabled = true;
-        closeBtn.textContent = "انتظر انتهاء الإعلان...";
+        closeBtn.textContent = t("demoWait");
         modal.classList.add("open");
 
         const iv = setInterval(() => {
@@ -1646,14 +2135,14 @@
           if (sec <= 0) {
             clearInterval(iv);
             closeBtn.disabled = false;
-            closeBtn.textContent = "استلام المكافأة ✓";
+            closeBtn.textContent = t("demoClaim");
             closeBtn.onclick = () => { modal.classList.remove("open"); resolve(true); };
           }
         }, 1000);
       });
     }
 
-    // ================== عداد منتصف الليل للتسجيل اليومي ==================
+    // ================== عداد منتصف الليل ==================
     function updateCountdown() {
       const now = new Date();
       const midnight = new Date(now);
@@ -1667,11 +2156,11 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // ================== تحديث الواجهة بالكامل ==================
+    // ================== تحديث الواجهة ==================
     function countDoneTasks() {
       const done = userData.tasksDone || {};
       let c = done.join_channel ? 1 : 0;
-      EXTRA_TASKS.forEach(t => { if (done[t.id]) c++; });
+      EXTRA_TASKS.forEach(tk => { if (done[tk.id]) c++; });
       return c;
     }
 
@@ -1691,24 +2180,21 @@
       document.getElementById("homeBalance").textContent = `$${bal.toFixed(2)}`;
       document.getElementById("walletBalance").textContent = `$${bal.toFixed(2)}`;
       document.getElementById("spinBalanceChip").textContent = `$${bal.toFixed(2)}`;
-      document.getElementById("earnedTodayPill").textContent = `+$${earnedToday.toFixed(2)} اليوم`;
+      document.getElementById("earnedTodayPill").textContent = t("todayEarned", earnedToday.toFixed(2));
       document.getElementById("totalWithdrawnStat").textContent = `$${Number(userData.totalWithdrawn || 0).toFixed(2)}`;
       document.getElementById("pendingWithdrawStat").textContent = `$${Number(userData.pendingWithdraw || 0).toFixed(2)}`;
-      document.getElementById("availHint").textContent = `الرصيد المتاح: $${bal.toFixed(2)} • الحد الأدنى للسحب: $${CONFIG.MIN_WITHDRAW.toFixed(2)}`;
+      document.getElementById("availHint").textContent = t("availHint", bal.toFixed(2), CONFIG.MIN_WITHDRAW.toFixed(2));
 
-      // إعلانات اليوم
       const adsToday = userData.adsToday || 0;
       const adsPct = Math.min(100, (adsToday / CONFIG.MAX_DAILY_ADS) * 100);
-      document.querySelectorAll(".ads-today-text").forEach(el => el.textContent = `${adsToday}/${CONFIG.MAX_DAILY_ADS} إعلانات`);
+      document.querySelectorAll(".ads-today-text").forEach(el => el.textContent = t("adsTodayCount", adsToday, CONFIG.MAX_DAILY_ADS));
       document.querySelectorAll(".ads-today-bar").forEach(el => el.style.width = `${adsPct}%`);
 
-      // إحصائيات المهام
       const doneTasks = countDoneTasks();
       document.getElementById("tasksDoneStat").textContent = `${doneTasks} / ${TOTAL_TASKS_COUNT}`;
-      document.getElementById("totalAdsStat").textContent = `${userData.totalAds || 0} إعلان`;
+      document.getElementById("totalAdsStat").textContent = t("adsUnit", userData.totalAds || 0);
       document.getElementById("totalEarnedStat").textContent = `$${Number(userData.totalEarned || 0).toFixed(2)}`;
 
-      // الإحالات
       const refUrl = `https://t.me/${CONFIG.BOT_USERNAME}?startapp=ref_${currentUser.id}`;
       document.getElementById("refLinkText").textContent = refUrl;
       document.getElementById("refCountBig").textContent = userData.referralsCount || 0;
@@ -1727,24 +2213,24 @@
       let streak = userData.checkInStreak || 0;
       if (!claimed && userData.lastCheckInDate && userData.lastCheckInDate !== yesterdayKey()) streak = 0;
 
-      document.getElementById("streakLabel").textContent = `🔥 ${streak} يوم متتالي`;
+      document.getElementById("streakLabel").textContent = t("streakText", streak);
 
       document.getElementById("streakGrid").innerHTML = CONFIG.DAILY_REWARDS.map((amt, i) => {
         const dayNum = i + 1;
         const isDone = dayNum <= (streak % 7 === 0 && streak > 0 && claimed ? 7 : streak % 7);
         const isNext = !claimed && dayNum === (streak % 7) + 1;
-        const topLabel = isDone ? "✓" : (dayNum === 7 ? "🎁" : `اليوم ${dayNum}`);
+        const topLabel = isDone ? "✓" : (dayNum === 7 ? "🎁" : t("dayN", dayNum));
         return `<div class="day-box ${isDone ? "done" : ""} ${isNext ? "today" : ""}">${topLabel}<strong>$${amt}</strong></div>`;
       }).join("");
 
       const btn = document.getElementById("claimDailyBtn");
       if (claimed) {
         btn.disabled = true;
-        btn.textContent = "✅ تم استلام مكافأة اليوم";
+        btn.textContent = t("dailyClaimed");
       } else {
         const nextAmt = CONFIG.DAILY_REWARDS[streak % 7];
         btn.disabled = false;
-        btn.textContent = `🎁 استلام مكافأة اليوم (+$${nextAmt})`;
+        btn.textContent = t("claimDaily", nextAmt);
       }
     }
 
@@ -1754,32 +2240,32 @@
         if (done.join_channel) {
           btn.disabled = true;
           btn.className = "btn btn-soft btn-sm channel-task-btn";
-          btn.textContent = "تم الانضمام ✓";
+          btn.textContent = t("joinedBtn");
         } else if (channelClickedAt > 0) {
           btn.disabled = false;
           btn.className = "btn btn-green btn-sm channel-task-btn";
-          btn.textContent = "تحقق واستلم";
+          btn.textContent = t("verifyClaimBtn");
         } else {
           btn.disabled = false;
           btn.className = "btn btn-dark btn-sm channel-task-btn";
-          btn.textContent = "انضمام";
+          btn.textContent = t("joinBtn");
         }
       });
 
       const box = document.getElementById("extraTasksContainer");
-      box.innerHTML = EXTRA_TASKS.map(t => {
-        const isDone = !!done[t.id];
+      box.innerHTML = EXTRA_TASKS.map(tk => {
+        const isDone = !!done[tk.id];
         return `
           <div class="task-row">
             <div class="task-left">
-              <div class="task-ico">${t.icon}</div>
+              <div class="task-ico">${tk.icon}</div>
               <div class="task-meta">
-                <h4>${t.title}</h4>
-                <span class="reward">+$${t.reward.toFixed(2)}</span>
+                <h4>${t(tk.titleKey)}</h4>
+                <span class="reward">+$${tk.reward.toFixed(2)}</span>
               </div>
             </div>
-            <button class="btn ${isDone ? "btn-soft" : "btn-dark"} btn-sm" data-extra-task="${t.id}" ${isDone ? "disabled" : ""}>
-              ${isDone ? "تم ✓" : "تنفيذ"}
+            <button class="btn ${isDone ? "btn-soft" : "btn-dark"} btn-sm" data-extra-task="${tk.id}" ${isDone ? "disabled" : ""}>
+              ${isDone ? t("doneBtn") : t("doBtn")}
             </button>
           </div>
         `;
@@ -1793,14 +2279,14 @@
     function renderSpinUI() {
       const left = Math.max(0, CONFIG.DAILY_SPINS - (userData.spinsUsedToday || 0));
       document.getElementById("spinHeroCount").textContent = `${left}/${CONFIG.DAILY_SPINS}`;
-      document.getElementById("spinsLeftChip").textContent = `${left} لفات`;
+      document.getElementById("spinsLeftChip").textContent = t("spinsChip", left);
       document.getElementById("spinProgressBar").style.width = `${(left / CONFIG.DAILY_SPINS) * 100}%`;
       document.getElementById("spinBtn").disabled = isSpinning || left <= 0 || pendingSpinPrize > 0;
 
       const banner = document.getElementById("pendingPrizeBanner");
       if (pendingSpinPrize > 0) {
         banner.style.display = "flex";
-        document.getElementById("pendingPrizeTitle").textContent = `$${pendingSpinPrize} بانتظارك`;
+        document.getElementById("pendingPrizeTitle").textContent = t("waitingPrize", pendingSpinPrize);
       } else {
         banner.style.display = "none";
       }
@@ -1827,19 +2313,19 @@
         const row = document.getElementById(id);
         row.className = `req-row ${ok ? "ok" : "fail"}`;
         document.getElementById(id + "Sub").textContent = sub;
-        document.getElementById(id + "Status").textContent = ok ? "تم ✓" : badge;
+        document.getElementById(id + "Status").textContent = ok ? t("doneBtn") : badge;
       };
 
-      setReq("reqBalance", r.balOk, `رصيدك: $${r.bal.toFixed(2)}`, `$${r.bal.toFixed(2)} / $${CONFIG.MIN_WITHDRAW}`);
-      setReq("reqRefs", r.refsOk, `الأصدقاء المدعوون: ${r.refs}`, `${r.refs} / ${CONFIG.REQ_REFERRALS}`);
-      setReq("reqTasks", r.tasksOk, `المهام المنجزة: ${r.doneTasks} / ${TOTAL_TASKS_COUNT}`, `${r.doneTasks} / ${TOTAL_TASKS_COUNT}`);
-      setReq("reqAds", r.adsOk, `الإعلانات المشاهدة: ${r.totalAds}`, `${r.totalAds} / ${CONFIG.REQ_TOTAL_ADS}`);
+      setReq("reqBalance", r.balOk, t("reqBalSub", r.bal.toFixed(2)), `$${r.bal.toFixed(2)} / $${CONFIG.MIN_WITHDRAW}`);
+      setReq("reqRefs", r.refsOk, t("reqRefsSub", r.refs), `${r.refs} / ${CONFIG.REQ_REFERRALS}`);
+      setReq("reqTasks", r.tasksOk, t("reqTasksSub", r.doneTasks, TOTAL_TASKS_COUNT), `${r.doneTasks} / ${TOTAL_TASKS_COUNT}`);
+      setReq("reqAds", r.adsOk, t("reqAdsSub", r.totalAds), `${r.totalAds} / ${CONFIG.REQ_TOTAL_ADS}`);
 
       const allOk = r.balOk && r.refsOk && r.tasksOk && r.adsOk;
       document.getElementById("withdrawLockedMsg").style.display = allOk ? "none" : "block";
     }
 
-    // ================== رسم عجلة الحظ ==================
+    // ================== رسم العجلة ==================
     function drawWheel() {
       const c = document.getElementById("wheelCanvas");
       const ctx = c.getContext("2d");
@@ -1880,29 +2366,41 @@
       return 0;
     }
 
-    // ================== التفاعلات والأحداث ==================
+    // ================== التفاعلات ==================
 
-    // 1. مشاهدة إعلان (AdsGram — $0.20 / إعلان، 10 يومياً)
+    // نافذة اختيار اللغة
+    document.getElementById("langOpenBtn").addEventListener("click", () => {
+      document.getElementById("langModal").classList.add("open");
+    });
+    document.getElementById("closeLangBtn").addEventListener("click", () => {
+      document.getElementById("langModal").classList.remove("open");
+    });
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.setLang);
+        document.getElementById("langModal").classList.remove("open");
+        haptic("light");
+      });
+    });
+
+    // 1. مشاهدة إعلان
     document.querySelectorAll(".watch-ad-trigger").forEach(btn => {
       btn.addEventListener("click", async () => {
         if ((userData.adsToday || 0) >= CONFIG.MAX_DAILY_ADS) {
-          return showToast("أكملت 10/10 إعلانات اليوم، عد غداً!");
+          return showToast(t("tAdsMax"));
         }
         btn.disabled = true;
         try {
           await showRewardedAd();
-          await creditUser(CONFIG.AD_REWARD, {
-            adsToday: increment(1),
-            totalAds: increment(1)
-          });
+          await creditUser(CONFIG.AD_REWARD, { adsToday: increment(1), totalAds: increment(1) });
           userData.adsToday = (userData.adsToday || 0) + 1;
           userData.totalAds = (userData.totalAds || 0) + 1;
           haptic("success");
-          showToast(`+$${CONFIG.AD_REWARD.toFixed(2)} أُضيفت لرصيدك!`);
+          showToast(t("tAdCredited", CONFIG.AD_REWARD.toFixed(2)));
           renderAll();
         } catch (e) {
           haptic("error");
-          showToast(e.message || "لم يكتمل الإعلان");
+          showToast(e.message || t("tAdFail"));
         } finally {
           btn.disabled = false;
         }
@@ -1925,15 +2423,15 @@
         userData.checkInStreak = newStreak;
         userData.lastCheckInDate = today;
         haptic("success");
-        showToast(`تم استلام مكافأة اليوم +$${reward}!`);
+        showToast(t("tDailyOk", reward));
         renderAll();
       } catch {
-        showToast("حدث خطأ، حاول مجدداً");
+        showToast(t("tErr"));
         btn.disabled = false;
       }
     });
 
-    // 3. مهمة القناة ($2.00)
+    // 3. مهمة القناة
     document.querySelectorAll(".channel-task-btn").forEach(btn => {
       btn.addEventListener("click", async () => {
         if (userData.tasksDone?.join_channel) return;
@@ -1943,11 +2441,11 @@
           if (tg?.openTelegramLink) tg.openTelegramLink(CONFIG.CHANNEL_URL);
           else window.open(CONFIG.CHANNEL_URL, "_blank");
           renderTasks();
-          showToast("اشترك في القناة ثم ارجع واضغط «تحقق واستلم»");
+          showToast(t("tChJoinHint"));
           return;
         }
         if (Date.now() - channelClickedAt < 4000) {
-          return showToast("يرجى الانضمام للقناة أولاً ثم المحاولة بعد ثوانٍ");
+          return showToast(t("tChWait"));
         }
         try {
           const updated = { ...(userData.tasksDone || {}), join_channel: true };
@@ -1956,22 +2454,22 @@
           localStorage.removeItem("ch_click_" + currentUser.id);
           channelClickedAt = 0;
           haptic("success");
-          showToast(`مبروك! +$${CONFIG.CHANNEL_REWARD.toFixed(2)} أُضيفت لرصيدك 🎉`);
+          showToast(t("tChOk", CONFIG.CHANNEL_REWARD.toFixed(2)));
           renderAll();
         } catch {
-          showToast("تعذر التحقق، حاول مجدداً");
+          showToast(t("tErr"));
         }
       });
     });
 
     // 4. المهام الإضافية
     async function handleExtraTask(taskId) {
-      const task = EXTRA_TASKS.find(t => t.id === taskId);
+      const task = EXTRA_TASKS.find(tk => tk.id === taskId);
       if (!task || userData.tasksDone?.[taskId]) return;
       const refUrl = `https://t.me/${CONFIG.BOT_USERNAME}?startapp=ref_${currentUser.id}`;
 
       if (task.action === "share") {
-        const txt = encodeURIComponent("اربح USDT مجاناً مع Tetherly عبر مشاهدة الإعلانات وعجلة الحظ:");
+        const txt = encodeURIComponent(t("tShareMsg"));
         const url = `https://t.me/share/url?url=${encodeURIComponent(refUrl)}&text=${txt}`;
         if (tg?.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
       } else if (task.action === "copy") {
@@ -1983,20 +2481,20 @@
         await creditUser(task.reward, { tasksDone: updated });
         userData.tasksDone = updated;
         haptic("success");
-        showToast(`تم إكمال المهمة +$${task.reward.toFixed(2)}!`);
+        showToast(t("tTaskOk", task.reward.toFixed(2)));
         renderAll();
       } catch {
-        showToast("حدث خطأ، حاول مجدداً");
+        showToast(t("tErr"));
       }
     }
 
-    // 5. عجلة الحظ + شاهد إعلان لاستلام الجائزة
+    // 5. عجلة الحظ
     document.getElementById("spinBtn").addEventListener("click", async () => {
       const left = Math.max(0, CONFIG.DAILY_SPINS - (userData.spinsUsedToday || 0));
       if (isSpinning || left <= 0 || pendingSpinPrize > 0) return;
 
       isSpinning = true;
-      document.getElementById("wheelHint").textContent = "العجلة تدور...";
+      document.getElementById("wheelHint").textContent = t("wheelSpinning");
       renderSpinUI();
       haptic("medium");
 
@@ -2010,7 +2508,6 @@
 
       document.getElementById("wheelCanvas").style.transform = `rotate(${wheelDeg}deg)`;
 
-      // خصم اللفة فوراً
       try {
         await updateDoc(doc(db, "users", currentUser.id), { spinsUsedToday: increment(1) });
         userData.spinsUsedToday = (userData.spinsUsedToday || 0) + 1;
@@ -2020,7 +2517,7 @@
         isSpinning = false;
         pendingSpinPrize = prize.value;
         localStorage.setItem("pending_spin_" + currentUser.id, String(pendingSpinPrize));
-        document.getElementById("wheelHint").textContent = "جاهز؟ اضغط على زر «دوّر» في المنتصف.";
+        document.getElementById("wheelHint").textContent = t("wheelReady");
         openPrizeModal();
         renderSpinUI();
       }, 4300);
@@ -2050,10 +2547,10 @@
         localStorage.removeItem("pending_spin_" + currentUser.id);
         document.getElementById("prizeModal").classList.remove("open");
         haptic("success");
-        showToast(`🎉 تم إضافة +$${won} لرصيدك!`);
+        showToast(t("tSpinWon", won));
         renderAll();
       } catch {
-        showToast("يجب إكمال الإعلان لاستلام جائزتك");
+        showToast(t("tSpinNeedAd"));
       } finally {
         btn.disabled = false;
       }
@@ -2064,13 +2561,13 @@
       try {
         await navigator.clipboard.writeText(document.getElementById("refLinkText").textContent);
         haptic("success");
-        showToast("تم نسخ رابط دعوتك!");
-      } catch { showToast("انسخ الرابط يدوياً"); }
+        showToast(t("tCopied"));
+      } catch { showToast(t("tCopyManual")); }
     });
 
     document.getElementById("shareRefBtn").addEventListener("click", () => {
       const link = document.getElementById("refLinkText").textContent;
-      const txt = encodeURIComponent("اربح USDT مجاناً عبر مشاهدة الإعلانات وعجلة الحظ على Tetherly! سجل من رابطي:");
+      const txt = encodeURIComponent(t("tShareMsg"));
       const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${txt}`;
       if (tg?.openTelegramLink) tg.openTelegramLink(url); else window.open(url, "_blank");
     });
@@ -2081,39 +2578,31 @@
         const q = query(collection(db, "users"), where("referredBy", "==", currentUser.id));
         const snap = await getDocs(q);
         if (snap.empty) {
-          el.innerHTML = `<div class="empty-msg">لا يوجد أصدقاء مدعوون بعد.</div>`;
+          el.innerHTML = `<div class="empty-msg">${esc(t("noFriends"))}</div>`;
           return;
         }
         const rows = snap.docs.map(d => d.data()).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
         el.innerHTML = rows.map(r => `
           <div class="list-item">
             <div>
-              <strong>${esc(r.firstName || "صديق")}</strong>
+              <strong>${esc(r.firstName || "Friend")}</strong>
               <div style="font-size:11px;color:var(--muted);">${r.username ? "@" + esc(r.username) : "ID: " + esc(r.id)}</div>
             </div>
             <span style="color:var(--accent);font-weight:800;direction:ltr;">+$${CONFIG.REFERRAL_REWARD.toFixed(2)}</span>
           </div>
         `).join("");
       } catch {
-        el.innerHTML = `<div class="empty-msg">تعذر تحميل الأصدقاء.</div>`;
+        el.innerHTML = `<div class="empty-msg">${esc(t("tErr"))}</div>`;
       }
     }
 
-    // 7. المحفظة وطلب السحب
-    const methodPlaceholders = {
-      "USDT TRC20": { label: "عنوان محفظة USDT TRC20", ph: "أدخل عنوان TRC20 مكوّن من 34 حرفاً يبدأ بـ T" },
-      "PayPal": { label: "البريد الإلكتروني لحساب PayPal", ph: "example@email.com" },
-      "رصيد هاتف": { label: "رقم الهاتف والشبكة (Mobilis / Djezzy / Ooredoo)", ph: "مثال: 06XXXXXXXX - Mobilis" }
-    };
-
+    // 7. المحفظة والسحب
     document.querySelectorAll(".method-card").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".method-card").forEach(b => b.classList.remove("selected"));
         btn.classList.add("selected");
         selectedMethod = btn.dataset.method;
-        const info = methodPlaceholders[selectedMethod];
-        document.getElementById("addressLabel").textContent = info.label;
-        document.getElementById("walletAddress").placeholder = info.ph;
+        updateMethodFields();
       });
     });
 
@@ -2125,26 +2614,26 @@
       try {
         const txt = await navigator.clipboard.readText();
         document.getElementById("walletAddress").value = txt;
-      } catch { showToast("الصق العنوان يدوياً داخل الخانة"); }
+      } catch { showToast(t("tPasteManual")); }
     });
 
     document.getElementById("submitWithdrawBtn").addEventListener("click", async () => {
       const r = checkRequirements();
       if (!r.balOk || !r.refsOk || !r.tasksOk || !r.adsOk) {
         haptic("error");
-        return showToast("أكمل جميع متطلبات السحب الأربعة أولاً!");
+        return showToast(t("tReqsFail"));
       }
 
       const amount = parseFloat(document.getElementById("withdrawAmount").value);
       const address = document.getElementById("walletAddress").value.trim();
 
       if (isNaN(amount) || amount < CONFIG.MIN_WITHDRAW) {
-        return showToast(`الحد الأدنى للسحب هو $${CONFIG.MIN_WITHDRAW.toFixed(2)}`);
+        return showToast(t("tMinWd", CONFIG.MIN_WITHDRAW.toFixed(2)));
       }
-      if (amount > r.bal) return showToast("المبلغ أكبر من رصيدك المتاح");
-      if (!address || address.length < 5) return showToast("أدخل بيانات السحب بشكل صحيح");
+      if (amount > r.bal) return showToast(t("tNoBal"));
+      if (!address || address.length < 5) return showToast(t("tBadAddr"));
       if (selectedMethod === "USDT TRC20" && (!address.startsWith("T") || address.length < 30)) {
-        return showToast("يرجى إدخال عنوان TRC20 صحيح يبدأ بحرف T");
+        return showToast(t("tBadTrc"));
       }
 
       const btn = document.getElementById("submitWithdrawBtn");
@@ -2169,11 +2658,11 @@
         document.getElementById("withdrawAmount").value = "";
         document.getElementById("walletAddress").value = "";
         haptic("success");
-        showToast("تم إرسال طلب السحب بنجاح! قيد المراجعة.");
+        showToast(t("tWdOk"));
         renderAll();
         loadWithdrawHistory();
       } catch {
-        showToast("حدث خطأ أثناء إرسال الطلب");
+        showToast(t("tErr"));
       } finally {
         btn.disabled = false;
       }
@@ -2184,20 +2673,20 @@
       try {
         const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.id));
         const snap = await getDocs(q);
-        if (snap.empty) { el.innerHTML = `<div class="empty-msg">لا توجد سحوبات بعد</div>`; return; }
+        if (snap.empty) { el.innerHTML = `<div class="empty-msg">${esc(t("noHistory"))}</div>`; return; }
         const items = snap.docs.map(d => d.data()).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
-        const lbl = { pending: "قيد المراجعة", approved: "تم الدفع", rejected: "مرفوض" };
+        const lbl = { pending: t("stPending"), approved: t("stApproved"), rejected: t("stRejected") };
         el.innerHTML = items.map(w => `
           <div class="list-item">
             <div>
               <strong>$${Number(w.amount).toFixed(2)} — ${esc(w.method)}</strong>
-              <div style="font-size:11px;color:var(--muted);direction:ltr;text-align:right;">${esc(w.address).slice(0,24)}...</div>
+              <div style="font-size:11px;color:var(--muted);direction:ltr;">${esc(w.address).slice(0,24)}...</div>
             </div>
-            <span class="badge badge-${esc(w.status)}">${lbl[w.status] || w.status}</span>
+            <span class="badge badge-${esc(w.status)}">${esc(lbl[w.status] || w.status)}</span>
           </div>
         `).join("");
       } catch {
-        el.innerHTML = `<div class="empty-msg">تعذر تحميل السجل.</div>`;
+        el.innerHTML = `<div class="empty-msg">${esc(t("tErr"))}</div>`;
       }
     }
 
@@ -2205,7 +2694,7 @@
     async function loadAdmin() {
       if (currentUser.id !== CONFIG.ADMIN_ID) return;
       const list = document.getElementById("adminList");
-      list.innerHTML = `<div class="empty-msg">جاري التحديث...</div>`;
+      list.innerHTML = `<div class="empty-msg">...</div>`;
       try {
         const [uSnap, wSnap] = await Promise.all([
           getDocs(collection(db, "users")),
@@ -2219,20 +2708,20 @@
         document.getElementById("adminPending").textContent = pending;
         document.getElementById("adminPaid").textContent = `$${paid.toFixed(2)}`;
 
-        if (!wds.length) { list.innerHTML = `<div class="empty-msg">لا توجد طلبات سحب حالياً.</div>`; return; }
-        const lbl = { pending: "معلق", approved: "مدفوع", rejected: "مرفوض" };
+        if (!wds.length) { list.innerHTML = `<div class="empty-msg">${esc(t("noWds"))}</div>`; return; }
+        const lbl = { pending: t("stPending"), approved: t("stApproved"), rejected: t("stRejected") };
         list.innerHTML = wds.map(w => `
           <div class="admin-item">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong>${esc(w.fullName)} (${esc(w.userId)})</strong>
-              <span class="badge badge-${esc(w.status)}">${lbl[w.status] || w.status}</span>
+              <span class="badge badge-${esc(w.status)}">${esc(lbl[w.status] || w.status)}</span>
             </div>
             <div style="margin-top:4px;font-weight:800;color:var(--accent);">$${Number(w.amount).toFixed(2)} — ${esc(w.method)}</div>
             <div class="admin-addr">${esc(w.address)}</div>
             ${w.status === "pending" ? `
               <div class="row-2" style="margin-top:8px;">
-                <button class="btn btn-green btn-sm" data-act="approve" data-id="${esc(w.docId)}" data-uid="${esc(w.userId)}" data-amt="${Number(w.amount)}">✓ تم الدفع</button>
-                <button class="btn btn-danger btn-sm" data-act="reject" data-id="${esc(w.docId)}" data-uid="${esc(w.userId)}" data-amt="${Number(w.amount)}">✕ رفض وإرجاع</button>
+                <button class="btn btn-green btn-sm" data-act="approve" data-id="${esc(w.docId)}" data-uid="${esc(w.userId)}" data-amt="${Number(w.amount)}">${esc(t("adminApprove"))}</button>
+                <button class="btn btn-danger btn-sm" data-act="reject" data-id="${esc(w.docId)}" data-uid="${esc(w.userId)}" data-amt="${Number(w.amount)}">${esc(t("adminReject"))}</button>
               </div>
             ` : ""}
           </div>
@@ -2254,24 +2743,24 @@
                   pendingWithdraw: increment(-amount),
                   totalWithdrawn: increment(amount)
                 });
-                showToast("تم تأكيد الدفع ✓");
+                showToast(t("stApproved"));
               } else {
                 await updateDoc(ref, { status: "rejected", processedAt: Date.now() });
                 await updateDoc(doc(db, "users", uid), {
                   pendingWithdraw: increment(-amount),
                   balance: increment(amount)
                 });
-                showToast("تم الرفض وإرجاع الرصيد");
+                showToast(t("stRejected"));
               }
               loadAdmin();
             } catch {
-              showToast("خطأ في التنفيذ");
+              showToast(t("tErr"));
               btn.disabled = false;
             }
           });
         });
       } catch {
-        list.innerHTML = `<div class="empty-msg">تعذر تحميل البيانات.</div>`;
+        list.innerHTML = `<div class="empty-msg">${esc(t("tErr"))}</div>`;
       }
     }
 
@@ -2284,7 +2773,7 @@
     });
     document.getElementById("refreshAdminBtn").addEventListener("click", loadAdmin);
 
-    // تبديل المظهر (فاتح / داكن)
+    // تبديل المظهر
     const themeBtn = document.getElementById("themeToggleBtn");
     if (localStorage.getItem("tetherly_theme") === "dark") {
       document.body.classList.add("dark");
@@ -2312,11 +2801,12 @@
     (async () => {
       try {
         drawWheel();
+        applyLanguage(currentLang);
         await initUser();
         renderAll();
       } catch (e) {
         console.error(e);
-        showToast("تأكد من تفعيل Rules في Firestore");
+        showToast(t("tErr"));
       } finally {
         document.getElementById("loader").style.display = "none";
       }
