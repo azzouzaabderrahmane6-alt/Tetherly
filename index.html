@@ -61,7 +61,6 @@
       padding: 14px 14px 24px;
     }
 
-    /* Header */
     .top-bar {
       display: flex;
       align-items: center;
@@ -158,7 +157,6 @@
       cursor: pointer;
     }
 
-    /* Hero Dark Card */
     .hero-card {
       background: var(--dark-card);
       color: #ffffff;
@@ -276,7 +274,6 @@
       margin-top: 2px;
     }
 
-    /* White Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -319,7 +316,6 @@
       font-weight: 800;
     }
 
-    /* Daily Check-in */
     .streak-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -360,7 +356,6 @@
       background: var(--accent-soft);
     }
 
-    /* Live Ticker */
     .ticker-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -418,7 +413,6 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Buttons */
     .btn {
       width: 100%;
       border: none;
@@ -471,7 +465,6 @@
       border-radius: 11px;
     }
 
-    /* Language Selector Options */
     .lang-opt {
       width: 100%;
       display: flex;
@@ -495,7 +488,6 @@
       color: var(--accent);
     }
 
-    /* Ads Box */
     .adsgram-inner {
       background: var(--card-soft);
       border: 1px solid var(--border);
@@ -543,7 +535,6 @@
       transition: width 0.35s ease;
     }
 
-    /* Task Row */
     .task-row {
       background: var(--card);
       border: 1px solid var(--border);
@@ -598,7 +589,6 @@
       direction: ltr;
     }
 
-    /* Spin Wheel */
     .wheel-stage {
       position: relative;
       width: 294px;
@@ -682,7 +672,6 @@
       gap: 10px;
     }
 
-    /* Wallet Methods & Requirements */
     .method-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -787,7 +776,6 @@
       color: var(--danger);
     }
 
-    /* Referrals */
     .ref-link-row {
       display: flex;
       align-items: center;
@@ -811,7 +799,6 @@
       color: var(--text);
     }
 
-    /* Lists */
     .list-item {
       display: flex;
       align-items: center;
@@ -833,7 +820,6 @@
     .badge-approved { background: var(--accent-soft); color: var(--accent); }
     .badge-rejected { background: var(--danger-soft); color: var(--danger); }
 
-    /* Tabs */
     .tab-pane { display: none; }
     .tab-pane.active { display: block; animation: fadeUp 0.18s ease; }
 
@@ -842,7 +828,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Floating Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 12px;
@@ -882,7 +867,6 @@
       color: #ffffff;
     }
 
-    /* Modals & Toast */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -995,7 +979,6 @@
   <div class="toast" id="toast"></div>
 
   <div class="app">
-    <!-- Header -->
     <div class="top-bar">
       <div class="user-info">
         <div class="avatar" id="userAvatar">T</div>
@@ -1011,7 +994,6 @@
       </div>
     </div>
 
-    <!-- TAB 1: HOME -->
     <section class="tab-pane active" id="tab-home">
       <div class="hero-card">
         <div class="hero-top">
@@ -1028,7 +1010,6 @@
         </div>
       </div>
 
-      <!-- Daily Check-In -->
       <div class="card">
         <div class="card-head">
           <div>
@@ -1041,7 +1022,6 @@
         <button class="btn btn-dark" id="claimDailyBtn">🎁 استلام مكافأة اليوم</button>
       </div>
 
-      <!-- Live Withdrawals Ticker -->
       <div class="ticker-card">
         <span class="live-dot" data-i18n="live">مباشر</span>
         <div class="ticker-viewport">
@@ -1049,7 +1029,6 @@
         </div>
       </div>
 
-      <!-- AdsGram Card on Home -->
       <div class="card">
         <div class="card-head" style="margin-bottom:6px;">
           <h3 data-i18n="watchAdTitle">شاهد إعلان</h3>
@@ -1075,7 +1054,6 @@
         <div class="progress-bar"><div class="progress-fill ads-today-bar"></div></div>
       </div>
 
-      <!-- Featured Channel Task Quick Shortcut -->
       <div class="task-row featured">
         <div class="task-left">
           <div class="task-ico">📢</div>
@@ -1088,7 +1066,6 @@
       </div>
     </section>
 
-    <!-- TAB 2: TASKS -->
     <section class="tab-pane" id="tab-tasks">
       <div class="hero-card">
         <h2 style="font-size:22px;font-weight:900;margin-bottom:4px;" data-i18n="tasksTitle">المهام</h2>
@@ -1109,7 +1086,6 @@
         </div>
       </div>
 
-      <!-- AdsGram Card in Tasks -->
       <div class="card">
         <div class="card-head" style="margin-bottom:6px;">
           <h3 data-i18n="watchAdTitle">شاهد إعلان</h3>
@@ -1135,7 +1111,6 @@
         <div class="progress-bar"><div class="progress-fill ads-today-bar"></div></div>
       </div>
 
-      <!-- Channel Task ($2) -->
       <div class="task-row featured">
         <div class="task-left">
           <div class="task-ico">📢</div>
@@ -1147,11 +1122,9 @@
         <button class="btn btn-dark btn-sm channel-task-btn">انضمام</button>
       </div>
 
-      <!-- Extra Completable Tasks -->
       <div id="extraTasksContainer"></div>
     </section>
 
-    <!-- TAB 3: SPIN WHEEL -->
     <section class="tab-pane" id="tab-spin">
       <div class="hero-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -1192,7 +1165,6 @@
       </div>
     </section>
 
-    <!-- TAB 4: REFERRALS -->
     <section class="tab-pane" id="tab-refs">
       <h2 style="font-size:22px;font-weight:900;margin-bottom:12px;" data-i18n="refsTitle">دعوة الأصدقاء</h2>
 
@@ -1227,7 +1199,6 @@
       </div>
     </section>
 
-    <!-- TAB 5: WALLET -->
     <section class="tab-pane" id="tab-wallet">
       <div class="hero-card">
         <div style="font-size:13px;color:#9ca3af;font-weight:700;margin-bottom:6px;" data-i18n="totalBalance">إجمالي الرصيد</div>
@@ -1247,7 +1218,6 @@
         </div>
       </div>
 
-      <!-- Withdraw Form -->
       <div class="card">
         <div class="card-head" style="margin-bottom:6px;">
           <h3 data-i18n="withdrawReqTitle">💳 طلب سحب</h3>
@@ -1285,13 +1255,12 @@
         </div>
 
         <button class="btn btn-dark" id="submitWithdrawBtn" data-i18n="submitWithdraw">↓ إرسال طلب السحب</button>
-        <p id="withdrawLockedMsg" style="text-align:center;font-size:12px;color:var(--danger);font-weight:700;margin-top:8px;" data-i18n="lockedMsg">
+        <p id="withdrawLockedMsg" style="display:none;text-align:center;font-size:12px;color:var(--danger);font-weight:700;margin-top:8px;" data-i18n="lockedMsg">
           أكمل الشروط أدناه لتفعيل السحب.
         </p>
       </div>
 
-      <!-- 4 Withdrawal Requirements -->
-      <div class="card">
+      <div class="card" id="withdrawReqsCard" style="display:none;">
         <div class="card-head" style="margin-bottom:6px;">
           <h3 data-i18n="reqsTitle">✅ متطلبات السحب</h3>
         </div>
@@ -1330,7 +1299,6 @@
         </div>
       </div>
 
-      <!-- Withdraw History -->
       <div class="card">
         <div class="card-head"><h3 data-i18n="historyTitle">🧾 سجل السحوبات</h3></div>
         <div id="withdrawHistory"><div class="empty-msg" data-i18n="noHistory">لا توجد سحوبات بعد</div></div>
@@ -1338,7 +1306,6 @@
     </section>
   </div>
 
-  <!-- Bottom Floating Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
       <span class="ico">🏠</span><span data-i18n="navHome">الرئيسية</span>
@@ -1357,7 +1324,6 @@
     </button>
   </nav>
 
-  <!-- Language Picker Modal -->
   <div class="modal-bg" id="langModal">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
@@ -1370,7 +1336,6 @@
     </div>
   </div>
 
-  <!-- Spin Prize Claim Modal -->
   <div class="modal-bg" id="prizeModal">
     <div class="modal-card" style="text-align:center;">
       <div style="font-size:46px;margin-bottom:6px;">😊</div>
@@ -1384,7 +1349,6 @@
     </div>
   </div>
 
-  <!-- Demo Ad Modal -->
   <div class="modal-bg" id="demoAdModal">
     <div class="modal-card" style="text-align:center;">
       <div style="font-size:38px;margin-bottom:6px;">📺</div>
@@ -1397,7 +1361,6 @@
     </div>
   </div>
 
-  <!-- Admin Panel Modal -->
   <div class="modal-bg" id="adminModal">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -1430,13 +1393,12 @@
       collection, query, where, getDocs, increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // ================== إعدادات التطبيق والأرباح ==================
     const CONFIG = {
       BOT_USERNAME: "Tetherlyusdt_bot",
       ADMIN_ID: "5864549094",
       CHANNEL_URL: "https://t.me/Tetherlyusdt",
       CHANNEL_REWARD: 2.00,
-      ADSGRAM_BLOCK_ID: "", // ضع رقم Block ID من AdsGram هنا عند التفعيل
+      ADSGRAM_BLOCK_ID: "67996",
       AD_REWARD: 0.20,
       MAX_DAILY_ADS: 10,
       DAILY_REWARDS: [0.3, 0.4, 0.5, 0.8, 1.0, 2.0, 3.0],
@@ -1448,7 +1410,6 @@
       REQ_TOTAL_ADS: 50
     };
 
-    // ================== قاموس اللغات (عربي / إنجليزي / فرنسي) ==================
     const I18N = {
       ar: {
         dir: "rtl",
@@ -1578,7 +1539,7 @@
         tCopied: "تم نسخ رابط دعوتك!",
         tCopyManual: "انسخ الرابط يدوياً",
         tPasteManual: "الصق العنوان يدوياً داخل الخانة",
-        tReqsFail: "أكمل جميع متطلبات السحب الأربعة أولاً!",
+        tReqsFail: "أكمل جميع متطلبات السحب أدناه أولاً!",
         tMinWd: (m) => `الحد الأدنى للسحب هو $${m}`,
         tNoBal: "المبلغ أكبر من رصيدك المتاح",
         tBadAddr: "أدخل بيانات السحب بشكل صحيح",
@@ -1715,7 +1676,7 @@
         tCopied: "Referral link copied!",
         tCopyManual: "Copy the link manually",
         tPasteManual: "Paste the address manually",
-        tReqsFail: "Complete all 4 withdrawal requirements first!",
+        tReqsFail: "Complete all withdrawal requirements below first!",
         tMinWd: (m) => `Minimum withdrawal is $${m}`,
         tNoBal: "Amount exceeds your available balance",
         tBadAddr: "Please enter valid payout details",
@@ -1852,7 +1813,7 @@
         tCopied: "Lien d'invitation copié !",
         tCopyManual: "Copiez le lien manuellement",
         tPasteManual: "Collez l'adresse manuellement",
-        tReqsFail: "Complétez d'abord les 4 conditions de retrait !",
+        tReqsFail: "Complétez d'abord les conditions de retrait ci-dessous !",
         tMinWd: (m) => `Le retrait minimum est de $${m}`,
         tNoBal: "Montant supérieur à votre solde",
         tBadAddr: "Entrez des informations valides",
@@ -1887,7 +1848,6 @@
       { label: "$5",   value: 5.0, bg: "#272b30", fg: "#ffffff", weight: 0.3 }
     ];
 
-    // ================== Firebase Config ==================
     const firebaseConfig = {
       apiKey: "AIzaSyAaM-kh1M7oLSp-35fLgtWJ53D5JKy9zBg",
       authDomain: "tetherly-c3f7e.firebaseapp.com",
@@ -1963,7 +1923,6 @@
     let pendingSpinPrize = Number(localStorage.getItem("pending_spin_" + currentUser.id) || 0);
     let channelClickedAt = Number(localStorage.getItem("ch_click_" + currentUser.id) || 0);
 
-    // ================== تطبيق اللغة ==================
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : "ar";
       localStorage.setItem("tetherly_lang", currentLang);
@@ -1999,7 +1958,6 @@
       document.getElementById("walletAddress").placeholder = info.ph;
     }
 
-    // ================== إضافة رصيد + عمولة 10% ==================
     async function creditUser(amount, extraUpdates = {}) {
       const today = todayKey();
       const userRef = doc(db, "users", currentUser.id);
@@ -2037,7 +1995,6 @@
       }
     }
 
-    // ================== تهيئة المستخدم في Firestore ==================
     async function initUser() {
       const userRef = doc(db, "users", currentUser.id);
       const snap = await getDoc(userRef);
@@ -2110,7 +2067,6 @@
       }
     }
 
-    // ================== عرض الإعلان ==================
     function showRewardedAd() {
       return new Promise((resolve, reject) => {
         if (CONFIG.ADSGRAM_BLOCK_ID && window.Adsgram) {
@@ -2142,7 +2098,6 @@
       });
     }
 
-    // ================== عداد منتصف الليل ==================
     function updateCountdown() {
       const now = new Date();
       const midnight = new Date(now);
@@ -2156,7 +2111,6 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    // ================== تحديث الواجهة ==================
     function countDoneTasks() {
       const done = userData.tasksDone || {};
       let c = done.join_channel ? 1 : 0;
@@ -2308,6 +2262,16 @@
 
     function renderWithdrawRequirements() {
       const r = checkRequirements();
+      const reqsCard = document.getElementById("withdrawReqsCard");
+      const lockedMsg = document.getElementById("withdrawLockedMsg");
+
+      if (!r.balOk) {
+        reqsCard.style.display = "none";
+        lockedMsg.style.display = "none";
+        return;
+      }
+
+      reqsCard.style.display = "block";
 
       const setReq = (id, ok, sub, badge) => {
         const row = document.getElementById(id);
@@ -2322,10 +2286,9 @@
       setReq("reqAds", r.adsOk, t("reqAdsSub", r.totalAds), `${r.totalAds} / ${CONFIG.REQ_TOTAL_ADS}`);
 
       const allOk = r.balOk && r.refsOk && r.tasksOk && r.adsOk;
-      document.getElementById("withdrawLockedMsg").style.display = allOk ? "none" : "block";
+      lockedMsg.style.display = allOk ? "none" : "block";
     }
 
-    // ================== رسم العجلة ==================
     function drawWheel() {
       const c = document.getElementById("wheelCanvas");
       const ctx = c.getContext("2d");
@@ -2366,9 +2329,6 @@
       return 0;
     }
 
-    // ================== التفاعلات ==================
-
-    // نافذة اختيار اللغة
     document.getElementById("langOpenBtn").addEventListener("click", () => {
       document.getElementById("langModal").classList.add("open");
     });
@@ -2383,7 +2343,6 @@
       });
     });
 
-    // 1. مشاهدة إعلان
     document.querySelectorAll(".watch-ad-trigger").forEach(btn => {
       btn.addEventListener("click", async () => {
         if ((userData.adsToday || 0) >= CONFIG.MAX_DAILY_ADS) {
@@ -2407,7 +2366,6 @@
       });
     });
 
-    // 2. تسجيل الوصول اليومي
     document.getElementById("claimDailyBtn").addEventListener("click", async () => {
       const today = todayKey();
       if (userData.lastCheckInDate === today) return;
@@ -2431,7 +2389,6 @@
       }
     });
 
-    // 3. مهمة القناة
     document.querySelectorAll(".channel-task-btn").forEach(btn => {
       btn.addEventListener("click", async () => {
         if (userData.tasksDone?.join_channel) return;
@@ -2462,7 +2419,6 @@
       });
     });
 
-    // 4. المهام الإضافية
     async function handleExtraTask(taskId) {
       const task = EXTRA_TASKS.find(tk => tk.id === taskId);
       if (!task || userData.tasksDone?.[taskId]) return;
@@ -2488,7 +2444,6 @@
       }
     }
 
-    // 5. عجلة الحظ
     document.getElementById("spinBtn").addEventListener("click", async () => {
       const left = Math.max(0, CONFIG.DAILY_SPINS - (userData.spinsUsedToday || 0));
       if (isSpinning || left <= 0 || pendingSpinPrize > 0) return;
@@ -2556,7 +2511,6 @@
       }
     });
 
-    // 6. الإحالات
     document.getElementById("copyRefBtn").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(document.getElementById("refLinkText").textContent);
@@ -2596,7 +2550,6 @@
       }
     }
 
-    // 7. المحفظة والسحب
     document.querySelectorAll(".method-card").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".method-card").forEach(b => b.classList.remove("selected"));
@@ -2619,7 +2572,11 @@
 
     document.getElementById("submitWithdrawBtn").addEventListener("click", async () => {
       const r = checkRequirements();
-      if (!r.balOk || !r.refsOk || !r.tasksOk || !r.adsOk) {
+      if (!r.balOk) {
+        haptic("error");
+        return showToast(t("tMinWd", CONFIG.MIN_WITHDRAW.toFixed(2)));
+      }
+      if (!r.refsOk || !r.tasksOk || !r.adsOk) {
         haptic("error");
         return showToast(t("tReqsFail"));
       }
@@ -2690,7 +2647,6 @@
       }
     }
 
-    // 8. لوحة الأدمن
     async function loadAdmin() {
       if (currentUser.id !== CONFIG.ADMIN_ID) return;
       const list = document.getElementById("adminList");
@@ -2773,7 +2729,6 @@
     });
     document.getElementById("refreshAdminBtn").addEventListener("click", loadAdmin);
 
-    // تبديل المظهر
     const themeBtn = document.getElementById("themeToggleBtn");
     if (localStorage.getItem("tetherly_theme") === "dark") {
       document.body.classList.add("dark");
@@ -2786,7 +2741,6 @@
       localStorage.setItem("tetherly_theme", isDark ? "dark" : "light");
     });
 
-    // التبديل بين التبويبات
     window.switchTab = function(name) {
       document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -2797,7 +2751,6 @@
       if (name === "wallet") loadWithdrawHistory();
     };
 
-    // التشغيل الأولي
     (async () => {
       try {
         drawWheel();
