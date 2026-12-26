@@ -828,10 +828,10 @@
       background: var(--card);
       color: var(--text);
       border-radius: 24px;
-      padding: 22px;
+      padding: 20px;
       width: 100%;
-      max-width: 390px;
-      max-height: 85vh;
+      max-width: 420px;
+      max-height: 88vh;
       overflow-y: auto;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
     }
@@ -904,6 +904,114 @@
       margin: 6px 0;
       word-break: break-all;
       font-family: monospace;
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .admin-tab-btn {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: #171a1f;
+      color: #ffffff;
+      border-color: #171a1f;
+    }
+
+    body.dark .admin-tab-btn.active {
+      background: #22c55e;
+      color: #09130d;
+      border-color: #22c55e;
+    }
+
+    .admin-filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .filter-btn {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .member-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .m-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .m-stat.hl {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .m-stat small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .m-stat strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      direction: ltr;
+    }
+
+    .m-stat.hl strong {
+      color: var(--accent);
+    }
+
+    .rank-tag {
+      display: inline-block;
+      background: #171a1f;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    body.dark .rank-tag {
+      background: #2b313a;
     }
 
     .row-2 {
@@ -1289,9 +1397,13 @@
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
         <h3 data-i18n="adminPanel">🛡️ لوحة الأدمن</h3>
-        <button class="btn btn-soft btn-sm" id="closeAdminBtn" data-i18n="closeBtn">إغلاق</button>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-soft btn-sm" id="refreshAdminBtn" data-i18n="refreshBtn">🔄 تحديث</button>
+          <button class="btn btn-soft btn-sm" id="closeAdminBtn" data-i18n="closeBtn">إغلاق</button>
+        </div>
       </div>
-      <div class="hero-subgrid" style="margin-top:0;margin-bottom:14px;">
+
+      <div class="hero-subgrid" style="margin-top:0;margin-bottom:12px;">
         <div class="hero-stat" style="background:var(--card-soft);color:var(--text);">
           <small data-i18n="adminUsersLbl">المستخدمون</small><strong id="adminUsers">0</strong>
         </div>
@@ -1302,11 +1414,28 @@
           <small data-i18n="adminPaidLbl">مدفوع</small><strong id="adminPaid">$0</strong>
         </div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong data-i18n="adminWdsTitle">طلبات السحب</strong>
-        <button class="btn btn-soft btn-sm" id="refreshAdminBtn" data-i18n="refreshBtn">🔄 تحديث</button>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" id="adminTabWds" data-i18n="adminTabWds">💳 طلبات السحب</button>
+        <button type="button" class="admin-tab-btn" id="adminTabMembers" data-i18n="adminTabMembers">👥 جميع الأعضاء</button>
       </div>
-      <div id="adminList"><div class="empty-msg">...</div></div>
+
+      <div id="adminWdsSection">
+        <div id="adminList"><div class="empty-msg">...</div></div>
+      </div>
+
+      <div id="adminMembersSection" style="display:none;">
+        <div class="input-box" style="margin-bottom:8px;">
+          <input type="text" id="adminMemberSearch" placeholder="ابحث بالاسم أو اليوزر أو ID..." />
+        </div>
+        <div class="admin-filters">
+          <button type="button" class="filter-btn active" data-sort="balance" data-i18n="sortBalance">💰 الرصيد ↓</button>
+          <button type="button" class="filter-btn" data-sort="referralsCount" data-i18n="sortRefs">👥 الإحالات ↓</button>
+          <button type="button" class="filter-btn" data-sort="totalAds" data-i18n="sortAds">📺 الإعلانات ↓</button>
+          <button type="button" class="filter-btn" data-sort="createdAt" data-i18n="sortNewest">🕒 الأحدث ↓</button>
+        </div>
+        <div id="adminMembersList"><div class="empty-msg">...</div></div>
+      </div>
     </div>
   </div>
 
@@ -1431,7 +1560,22 @@
         adminUsersLbl: "المستخدمون",
         adminPendingLbl: "معلق",
         adminPaidLbl: "مدفوع",
-        adminWdsTitle: "طلبات السحب",
+        adminTabWds: "💳 طلبات السحب",
+        adminTabMembers: "👥 جميع الأعضاء",
+        sortBalance: "💰 الرصيد ↓",
+        sortRefs: "👥 الإحالات ↓",
+        sortAds: "📺 الإعلانات ↓",
+        sortNewest: "🕒 الأحدث ↓",
+        searchMemberPh: "ابحث بالاسم أو اليوزر أو ID...",
+        mBalance: "الرصيد",
+        mRefs: "الإحالات",
+        mAds: "الإعلانات",
+        mTasks: "المهام",
+        mEarned: "الأرباح",
+        mTodayAds: "إعلانات اليوم",
+        mInvitedBy: "مدعو من:",
+        mStreak: "سلسلة:",
+        noMembers: "لا يوجد أعضاء مطابقون.",
         refreshBtn: "🔄 تحديث",
         adminApprove: "✓ تم الدفع",
         adminReject: "✕ رفض وإرجاع",
@@ -1564,7 +1708,22 @@
         adminUsersLbl: "Users",
         adminPendingLbl: "Pending",
         adminPaidLbl: "Paid",
-        adminWdsTitle: "Withdrawal Requests",
+        adminTabWds: "💳 Withdrawals",
+        adminTabMembers: "👥 All Members",
+        sortBalance: "💰 Balance ↓",
+        sortRefs: "👥 Referrals ↓",
+        sortAds: "📺 Ads ↓",
+        sortNewest: "🕒 Newest ↓",
+        searchMemberPh: "Search by name, username, or ID...",
+        mBalance: "Balance",
+        mRefs: "Referrals",
+        mAds: "Total Ads",
+        mTasks: "Tasks",
+        mEarned: "Earned",
+        mTodayAds: "Ads Today",
+        mInvitedBy: "Invited by:",
+        mStreak: "Streak:",
+        noMembers: "No matching members found.",
         refreshBtn: "🔄 Refresh",
         adminApprove: "✓ Approve",
         adminReject: "✕ Reject & Refund",
@@ -1697,7 +1856,22 @@
         adminUsersLbl: "Utilisateurs",
         adminPendingLbl: "En attente",
         adminPaidLbl: "Payé",
-        adminWdsTitle: "Demandes de retrait",
+        adminTabWds: "💳 Retraits",
+        adminTabMembers: "👥 Membres",
+        sortBalance: "💰 Solde ↓",
+        sortRefs: "👥 Parrainages ↓",
+        sortAds: "📺 Pubs ↓",
+        sortNewest: "🕒 Récents ↓",
+        searchMemberPh: "Rechercher par nom, pseudo ou ID...",
+        mBalance: "Solde",
+        mRefs: "Filleuls",
+        mAds: "Pubs",
+        mTasks: "Tâches",
+        mEarned: "Gagné",
+        mTodayAds: "Pubs/jour",
+        mInvitedBy: "Invité par :",
+        mStreak: "Série :",
+        noMembers: "Aucun membre trouvé.",
         refreshBtn: "🔄 Actualiser",
         adminApprove: "✓ Approuver",
         adminReject: "✕ Refuser",
@@ -1836,6 +2010,10 @@
     let pendingSpinPrize = Number(localStorage.getItem("pending_spin_" + currentUser.id) || 0);
     let channelClickedAt = Number(localStorage.getItem("ch_click_" + currentUser.id) || 0);
 
+    let adminUsersCache = [];
+    let adminView = "wds";
+    let adminUserSort = "balance";
+
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : "ar";
       localStorage.setItem("tetherly_lang", currentLang);
@@ -1850,6 +2028,7 @@
 
       document.getElementById("refsDescText").innerHTML = t("refsDesc");
       document.getElementById("withdrawAmount").placeholder = t("amountPh");
+      document.getElementById("adminMemberSearch").placeholder = t("searchMemberPh");
       document.getElementById("wheelHint").textContent = isSpinning ? t("wheelSpinning") : t("wheelReady");
 
       updateMethodFields();
@@ -1859,6 +2038,7 @@
       });
 
       if (userData) renderAll();
+      if (isAdmin && adminUsersCache.length) renderAdminMembers();
     }
 
     function updateMethodFields() {
@@ -2002,11 +2182,15 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
-    function countDoneTasks() {
-      const done = userData.tasksDone || {};
+    function countUserTasks(u) {
+      const done = u?.tasksDone || {};
       let c = done.join_channel ? 1 : 0;
       EXTRA_TASKS.forEach(tk => { if (done[tk.id]) c++; });
       return c;
+    }
+
+    function countDoneTasks() {
+      return countUserTasks(userData);
     }
 
     function renderAll() {
@@ -2548,22 +2732,121 @@
       }
     }
 
+    function setAdminView(view) {
+      adminView = view;
+      document.getElementById("adminTabWds").classList.toggle("active", view === "wds");
+      document.getElementById("adminTabMembers").classList.toggle("active", view === "members");
+      document.getElementById("adminWdsSection").style.display = view === "wds" ? "block" : "none";
+      document.getElementById("adminMembersSection").style.display = view === "members" ? "block" : "none";
+      if (view === "members") renderAdminMembers();
+    }
+
+    function renderAdminMembers() {
+      const box = document.getElementById("adminMembersList");
+      const q = (document.getElementById("adminMemberSearch").value || "").trim().toLowerCase();
+
+      let list = adminUsersCache.filter(u => {
+        if (!q) return true;
+        const full = `${u.firstName || ""} ${u.lastName || ""}`.toLowerCase();
+        const uname = String(u.username || "").toLowerCase();
+        const uid = String(u.id || u.docId || "").toLowerCase();
+        return full.includes(q) || uname.includes(q) || uid.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (adminUserSort === "balance") return Number(b.balance || 0) - Number(a.balance || 0);
+        if (adminUserSort === "referralsCount") return Number(b.referralsCount || 0) - Number(a.referralsCount || 0);
+        if (adminUserSort === "totalAds") return Number(b.totalAds || 0) - Number(a.totalAds || 0);
+        return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+      });
+
+      if (!list.length) {
+        box.innerHTML = `<div class="empty-msg">${esc(t("noMembers"))}</div>`;
+        return;
+      }
+
+      const today = todayKey();
+      box.innerHTML = list.map((u, idx) => {
+        const name = `${u.firstName || "User"} ${u.lastName || ""}`.trim();
+        const uid = u.id || u.docId || "";
+        const uname = u.username ? `@${u.username}` : "";
+        const bal = Number(u.balance || 0).toFixed(2);
+        const earned = Number(u.totalEarned || 0).toFixed(2);
+        const refs = Number(u.referralsCount || 0);
+        const totalAds = Number(u.totalAds || 0);
+        const adsToday = u.lastAdDate === today ? Number(u.adsToday || 0) : 0;
+        const tasksDone = countUserTasks(u);
+        const streak = Number(u.checkInStreak || 0);
+        const joinDate = u.createdAt ? new Date(u.createdAt).toLocaleDateString("en-GB") : "-";
+
+        return `
+          <div class="admin-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <div style="min-width:0;">
+                <span class="rank-tag">#${idx + 1}</span>
+                <strong style="margin:0 4px;">${esc(name)}</strong>
+              </div>
+              <small style="color:var(--muted);direction:ltr;flex-shrink:0;">${esc(joinDate)}</small>
+            </div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;direction:ltr;text-align:start;">
+              ID: ${esc(uid)}${uname ? ` • ${esc(uname)}` : ""}
+            </div>
+            <div class="member-stats">
+              <div class="m-stat ${adminUserSort === "balance" ? "hl" : ""}">
+                <small>${esc(t("mBalance"))}</small>
+                <strong>$${bal}</strong>
+              </div>
+              <div class="m-stat ${adminUserSort === "referralsCount" ? "hl" : ""}">
+                <small>${esc(t("mRefs"))}</small>
+                <strong>${refs}</strong>
+              </div>
+              <div class="m-stat ${adminUserSort === "totalAds" ? "hl" : ""}">
+                <small>${esc(t("mAds"))}</small>
+                <strong>${totalAds}</strong>
+              </div>
+              <div class="m-stat">
+                <small>${esc(t("mEarned"))}</small>
+                <strong>$${earned}</strong>
+              </div>
+              <div class="m-stat">
+                <small>${esc(t("mTasks"))}</small>
+                <strong>${tasksDone}/${TOTAL_TASKS_COUNT}</strong>
+              </div>
+              <div class="m-stat">
+                <small>${esc(t("mTodayAds"))}</small>
+                <strong>${adsToday}/${CONFIG.MAX_DAILY_ADS}</strong>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:6px;">
+              <span>${esc(t("mStreak"))} 🔥 ${streak}</span>
+              ${u.referredBy ? `<span style="direction:ltr;">${esc(t("mInvitedBy"))} ${esc(u.referredBy)}</span>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function loadAdmin() {
       if (!isAdmin) return;
       const list = document.getElementById("adminList");
+      const mList = document.getElementById("adminMembersList");
       list.innerHTML = `<div class="empty-msg">...</div>`;
+      mList.innerHTML = `<div class="empty-msg">...</div>`;
       try {
         const [uSnap, wSnap] = await Promise.all([
           getDocs(collection(db, "users")),
           getDocs(collection(db, "withdrawals"))
         ]);
+        adminUsersCache = uSnap.docs.map(d => ({ docId: d.id, ...d.data() }));
         const wds = wSnap.docs.map(d => ({ docId: d.id, ...d.data() })).sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
         const pending = wds.filter(w => w.status === "pending").length;
         const paid = wds.filter(w => w.status === "approved").reduce((s,w) => s + Number(w.amount||0), 0);
 
-        document.getElementById("adminUsers").textContent = uSnap.size;
+        document.getElementById("adminUsers").textContent = adminUsersCache.length;
         document.getElementById("adminPending").textContent = pending;
         document.getElementById("adminPaid").textContent = `$${paid.toFixed(2)}`;
+
+        renderAdminMembers();
 
         if (!wds.length) { list.innerHTML = `<div class="empty-msg">${esc(t("noWds"))}</div>`; return; }
         const lbl = { pending: t("stPending"), approved: t("stApproved"), rejected: t("stRejected") };
@@ -2618,6 +2901,7 @@
         });
       } catch {
         list.innerHTML = `<div class="empty-msg">${esc(t("tErr"))}</div>`;
+        mList.innerHTML = `<div class="empty-msg">${esc(t("tErr"))}</div>`;
       }
     }
 
@@ -2629,6 +2913,18 @@
       document.getElementById("adminModal").classList.remove("open");
     });
     document.getElementById("refreshAdminBtn").addEventListener("click", loadAdmin);
+    document.getElementById("adminTabWds").addEventListener("click", () => setAdminView("wds"));
+    document.getElementById("adminTabMembers").addEventListener("click", () => setAdminView("members"));
+    document.getElementById("adminMemberSearch").addEventListener("input", renderAdminMembers);
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        adminUserSort = btn.dataset.sort;
+        renderAdminMembers();
+      });
+    });
 
     const themeBtn = document.getElementById("themeToggleBtn");
     if (localStorage.getItem("tetherly_theme") === "dark") {
