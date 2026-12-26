@@ -1450,9 +1450,11 @@
       BOT_USERNAME: "Tetherlyusdt_bot",
       ADMIN_ID: "5864549094",
       CHANNEL_URL: "https://t.me/Tetherlyusdt",
+      CHECK_SUB_URL: "https://tetherly-bot.azzouzaabderrahmane6.workers.dev/check-sub",
       CHANNEL_REWARD: 2.00,
       MONETAG_ZONE_ID: "12569544",
       AD_REWARD: 0.20,
+      AD_COOLDOWN_SEC: 5,
       MAX_DAILY_ADS: 10,
       DAILY_REWARDS: [0.3, 0.4, 0.5, 0.8, 1.0, 2.0, 3.0],
       DAILY_SPINS: 5,
@@ -1488,12 +1490,15 @@
         watchAdDescTasks: "شاهد إعلاناً قصيراً واحصل على $0.20 لكل إعلان (10 إعلانات يومياً).",
         perAdBadge: "+$0.2/إعلان",
         watchBtn: "📺 مشاهدة",
+        adWaitBtn: (s) => `⏳ ${s}ث`,
+        tAdWait: (s) => `انتظر ${s} ثوانٍ لمشاهدة إعلان جديد`,
         todayAdsProgress: "تقدم إعلانات اليوم",
         adsTodayCount: (a, m) => `${a}/${m} إعلانات`,
         joinChannel: "انضم إلى قناة Tetherly",
         joinBtn: "انضمام",
         joinedBtn: "تم الانضمام ✓",
         verifyClaimBtn: "تحقق واستلم",
+        checkingBtn: "جاري التحقق...",
         tasksTitle: "المهام",
         tasksSub: "أكمل مهام بسيطة، ثم استلم مكافآتك فوراً.",
         tasksDoneLbl: "مهام منجزة",
@@ -1594,8 +1599,10 @@
         tAdNotReady: "جاري تحميل الإعلانات، أعد المحاولة بعد ثوانٍ",
         tDailyOk: (a) => `تم استلام مكافأة اليوم +$${a}!`,
         tChJoinHint: "اشترك في القناة ثم ارجع واضغط «تحقق واستلم»",
-        tChWait: "يرجى الانضمام للقناة أولاً ثم المحاولة بعد ثوانٍ",
+        tChNotJoined: "لم تنضم للقناة بعد! اضغط انضمام واشترك أولاً",
         tChOk: (a) => `مبروك! +$${a} أُضيفت لرصيدك 🎉`,
+        tChRestored: "تم التحقق من اشتراكك واستعادة المهمة ✓",
+        tChLeftWd: "غادرت القناة! أعد الانضمام لـ @Tetherlyusdt لإتمام السحب",
         tTaskOk: (a) => `تم إكمال المهمة +$${a}!`,
         tSpinWon: (a) => `🎉 تم إضافة +$${a} لرصيدك!`,
         tSpinNeedAd: "يجب إكمال الإعلان لاستلام جائزتك",
@@ -1636,12 +1643,15 @@
         watchAdDescTasks: "Watch a short ad and earn $0.20 per ad (10 ads daily).",
         perAdBadge: "+$0.2/ad",
         watchBtn: "📺 Watch",
+        adWaitBtn: (s) => `⏳ ${s}s`,
+        tAdWait: (s) => `Wait ${s}s before watching another ad`,
         todayAdsProgress: "Today's Ads",
         adsTodayCount: (a, m) => `${a}/${m} ads`,
         joinChannel: "Join Tetherly Channel",
         joinBtn: "Join",
         joinedBtn: "Joined ✓",
         verifyClaimBtn: "Verify & Claim",
+        checkingBtn: "Checking...",
         tasksTitle: "Tasks",
         tasksSub: "Complete simple tasks and claim instant rewards.",
         tasksDoneLbl: "Completed",
@@ -1742,8 +1752,10 @@
         tAdNotReady: "Loading ads, please try again in a few seconds",
         tDailyOk: (a) => `Daily bonus +$${a} claimed!`,
         tChJoinHint: "Join the channel, then come back and tap 'Verify & Claim'",
-        tChWait: "Please join the channel first and try again in a few seconds",
+        tChNotJoined: "You haven't joined the channel yet! Tap Join first",
         tChOk: (a) => `Congrats! +$${a} added to your balance 🎉`,
+        tChRestored: "Subscription verified & task restored ✓",
+        tChLeftWd: "You left the channel! Rejoin @Tetherlyusdt to withdraw",
         tTaskOk: (a) => `Task completed +$${a}!`,
         tSpinWon: (a) => `🎉 +$${a} added to your balance!`,
         tSpinNeedAd: "Complete the ad to claim your prize",
@@ -1784,12 +1796,15 @@
         watchAdDescTasks: "Regardez une courte pub et gagnez $0.20 (10 pubs/jour).",
         perAdBadge: "+$0.2/pub",
         watchBtn: "📺 Voir",
+        adWaitBtn: (s) => `⏳ ${s}s`,
+        tAdWait: (s) => `Attendez ${s}s avant la prochaine pub`,
         todayAdsProgress: "Pubs du jour",
         adsTodayCount: (a, m) => `${a}/${m} pubs`,
         joinChannel: "Rejoindre le canal Tetherly",
         joinBtn: "Rejoindre",
         joinedBtn: "Rejoint ✓",
         verifyClaimBtn: "Vérifier",
+        checkingBtn: "Vérification...",
         tasksTitle: "Tâches",
         tasksSub: "Complétez des tâches simples et gagnez instantanément.",
         tasksDoneLbl: "Terminées",
@@ -1890,8 +1905,10 @@
         tAdNotReady: "Chargement de la pub, réessayez dans quelques secondes",
         tDailyOk: (a) => `Bonus quotidien +$${a} reçu !`,
         tChJoinHint: "Rejoignez le canal puis revenez cliquer sur « Vérifier »",
-        tChWait: "Rejoignez d'abord le canal et réessayez dans quelques secondes",
+        tChNotJoined: "Vous n'avez pas encore rejoint le canal ! Cliquez sur Rejoindre d'abord",
         tChOk: (a) => `Bravo ! +$${a} ajoutés à votre solde 🎉`,
+        tChRestored: "Abonnement vérifié et tâche restaurée ✓",
+        tChLeftWd: "Vous avez quitté le canal ! Rejoignez @Tetherlyusdt pour retirer",
         tTaskOk: (a) => `Tâche terminée +$${a} !`,
         tSpinWon: (a) => `🎉 +$${a} ajoutés à votre solde !`,
         tSpinNeedAd: "Terminez la pub pour recevoir votre gain",
@@ -2010,9 +2027,75 @@
     let pendingSpinPrize = Number(localStorage.getItem("pending_spin_" + currentUser.id) || 0);
     let channelClickedAt = Number(localStorage.getItem("ch_click_" + currentUser.id) || 0);
 
+    let isWatchingAd = false;
+    let adCooldownUntil = 0;
+    let adCooldownTimer = null;
+
     let adminUsersCache = [];
     let adminView = "wds";
     let adminUserSort = "balance";
+
+    async function checkChannelSubscription() {
+      const res = await fetch(
+        `${CONFIG.CHECK_SUB_URL}?user_id=${encodeURIComponent(currentUser.id)}`
+      );
+      return await res.json();
+    }
+
+    async function revokeChannelTaskIfLeft(data) {
+      if (data && data.ok === true && data.joined === false && userData?.tasksDone?.join_channel) {
+        const updated = { ...(userData.tasksDone || {}), join_channel: false };
+        await updateDoc(doc(db, "users", currentUser.id), {
+          tasksDone: updated,
+          channelRewardClaimed: true
+        });
+        userData.tasksDone = updated;
+        userData.channelRewardClaimed = true;
+        localStorage.removeItem("ch_click_" + currentUser.id);
+        channelClickedAt = 0;
+        return true;
+      }
+      return false;
+    }
+
+    async function verifyExistingSubscription() {
+      if (isAdmin || !userData?.tasksDone?.join_channel) return;
+      try {
+        const data = await checkChannelSubscription();
+        const revoked = await revokeChannelTaskIfLeft(data);
+        if (revoked) renderAll();
+      } catch {}
+    }
+
+    function updateAdButtonsUI() {
+      const rem = Math.ceil((adCooldownUntil - Date.now()) / 1000);
+      document.querySelectorAll(".watch-ad-trigger").forEach(btn => {
+        if (isWatchingAd) {
+          btn.disabled = true;
+          btn.textContent = t("watchBtn");
+        } else if (rem > 0) {
+          btn.disabled = true;
+          btn.textContent = t("adWaitBtn", rem);
+        } else {
+          btn.disabled = false;
+          btn.textContent = t("watchBtn");
+        }
+      });
+    }
+
+    function startAdCooldown(seconds = CONFIG.AD_COOLDOWN_SEC) {
+      adCooldownUntil = Date.now() + seconds * 1000;
+      clearInterval(adCooldownTimer);
+      updateAdButtonsUI();
+      adCooldownTimer = setInterval(() => {
+        if (Date.now() >= adCooldownUntil) {
+          adCooldownUntil = 0;
+          clearInterval(adCooldownTimer);
+          adCooldownTimer = null;
+        }
+        updateAdButtonsUI();
+      }, 250);
+    }
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : "ar";
@@ -2032,6 +2115,7 @@
       document.getElementById("wheelHint").textContent = isSpinning ? t("wheelSpinning") : t("wheelReady");
 
       updateMethodFields();
+      updateAdButtonsUI();
 
       document.querySelectorAll("[data-set-lang]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.setLang === currentLang);
@@ -2118,6 +2202,7 @@
           referralsCount: 0,
           referralEarnings: 0,
           tasksDone: {},
+          channelRewardClaimed: false,
           createdAt: Date.now()
         };
         await setDoc(userRef, docData);
@@ -2234,6 +2319,7 @@
       renderTasks();
       renderSpinUI();
       renderWithdrawRequirements();
+      updateAdButtonsUI();
     }
 
     function renderDailyCheckIn() {
@@ -2420,10 +2506,16 @@
 
     document.querySelectorAll(".watch-ad-trigger").forEach(btn => {
       btn.addEventListener("click", async () => {
+        if (isWatchingAd) return;
+        const rem = Math.ceil((adCooldownUntil - Date.now()) / 1000);
+        if (rem > 0) {
+          return showToast(t("tAdWait", rem));
+        }
         if ((userData.adsToday || 0) >= CONFIG.MAX_DAILY_ADS) {
           return showToast(t("tAdsMax"));
         }
-        btn.disabled = true;
+        isWatchingAd = true;
+        updateAdButtonsUI();
         try {
           await showRewardedAd();
           await creditUser(CONFIG.AD_REWARD, { adsToday: increment(1), totalAds: increment(1) });
@@ -2431,12 +2523,14 @@
           userData.totalAds = (userData.totalAds || 0) + 1;
           haptic("success");
           showToast(t("tAdCredited", CONFIG.AD_REWARD.toFixed(2)));
+          startAdCooldown(CONFIG.AD_COOLDOWN_SEC);
           renderAll();
         } catch (e) {
           haptic("error");
           showToast(e.message || t("tAdFail"));
         } finally {
-          btn.disabled = false;
+          isWatchingAd = false;
+          updateAdButtonsUI();
         }
       });
     });
@@ -2476,20 +2570,55 @@
           showToast(t("tChJoinHint"));
           return;
         }
-        if (Date.now() - channelClickedAt < 4000) {
-          return showToast(t("tChWait"));
-        }
+
+        document.querySelectorAll(".channel-task-btn").forEach(b => {
+          b.disabled = true;
+          b.textContent = t("checkingBtn");
+        });
+
         try {
+          const data = await checkChannelSubscription();
+
+          if (!data.ok || !data.joined) {
+            localStorage.removeItem("ch_click_" + currentUser.id);
+            channelClickedAt = 0;
+            haptic("error");
+            showToast(t("tChNotJoined"));
+            renderTasks();
+            return;
+          }
+
           const updated = { ...(userData.tasksDone || {}), join_channel: true };
-          await creditUser(CONFIG.CHANNEL_REWARD, { tasksDone: updated });
-          userData.tasksDone = updated;
-          localStorage.removeItem("ch_click_" + currentUser.id);
-          channelClickedAt = 0;
-          haptic("success");
-          showToast(t("tChOk", CONFIG.CHANNEL_REWARD.toFixed(2)));
-          renderAll();
+          const alreadyClaimed = !!userData.channelRewardClaimed;
+
+          if (alreadyClaimed) {
+            await updateDoc(doc(db, "users", currentUser.id), {
+              tasksDone: updated,
+              channelRewardClaimed: true
+            });
+            userData.tasksDone = updated;
+            userData.channelRewardClaimed = true;
+            localStorage.removeItem("ch_click_" + currentUser.id);
+            channelClickedAt = 0;
+            haptic("success");
+            showToast(t("tChRestored"));
+            renderAll();
+          } else {
+            await creditUser(CONFIG.CHANNEL_REWARD, {
+              tasksDone: updated,
+              channelRewardClaimed: true
+            });
+            userData.tasksDone = updated;
+            userData.channelRewardClaimed = true;
+            localStorage.removeItem("ch_click_" + currentUser.id);
+            channelClickedAt = 0;
+            haptic("success");
+            showToast(t("tChOk", CONFIG.CHANNEL_REWARD.toFixed(2)));
+            renderAll();
+          }
         } catch {
           showToast(t("tErr"));
+          renderTasks();
         }
       });
     });
@@ -2578,6 +2707,7 @@
         document.getElementById("prizeModal").classList.remove("open");
         haptic("success");
         showToast(t("tSpinWon", won));
+        startAdCooldown(CONFIG.AD_COOLDOWN_SEC);
         renderAll();
       } catch (e) {
         showToast(e.message || t("tSpinNeedAd"));
@@ -2680,6 +2810,21 @@
       const btn = document.getElementById("submitWithdrawBtn");
       btn.disabled = true;
       try {
+        if (!isAdmin) {
+          const subData = await checkChannelSubscription();
+          if (!subData.ok) {
+            showToast(t("tErr"));
+            return;
+          }
+          if (!subData.joined) {
+            await revokeChannelTaskIfLeft(subData);
+            haptic("error");
+            showToast(t("tChLeftWd"));
+            renderAll();
+            return;
+          }
+        }
+
         const deduct = isAdmin ? Math.min(amount, r.bal) : amount;
         await updateDoc(doc(db, "users", currentUser.id), {
           balance: increment(-deduct),
@@ -2954,6 +3099,7 @@
         applyLanguage(currentLang);
         await initUser();
         renderAll();
+        verifyExistingSubscription();
       } catch (e) {
         console.error(e);
         showToast(t("tErr"));
